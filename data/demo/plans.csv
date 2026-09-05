@@ -1,0 +1,4 @@
+plan_id,item_amount_paise,period,interval
+plan_basic,49900,monthly,1
+plan_pro,199900,monthly,1
+plan_enterprise,999900,monthly,1

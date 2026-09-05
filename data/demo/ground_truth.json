@@ -1,0 +1,970 @@
+{
+  "total_leaks": 99,
+  "total_amount_paise": 22258900,
+  "leaks_by_type": {
+    "REFUND_EXCEEDS_PAYMENT": {
+      "count": 10,
+      "amount_paise": 500000
+    },
+    "DUPLICATE_REFUND": {
+      "count": 10,
+      "amount_paise": 1999500
+    },
+    "FEE_OVERCHARGE": {
+      "count": 13,
+      "amount_paise": 325000
+    },
+    "FULFILLED_UNPAID": {
+      "count": 15,
+      "amount_paise": 3738500
+    },
+    "DOUBLE_PAYMENT_SAME_ORDER": {
+      "count": 10,
+      "amount_paise": 5899000
+    },
+    "CAPTURED_NOT_SETTLED": {
+      "count": 12,
+      "amount_paise": 3398800
+    },
+    "PLAN_PRICE_DRIFT": {
+      "count": 10,
+      "amount_paise": 1000000
+    },
+    "BILLING_AFTER_CANCELLATION": {
+      "count": 10,
+      "amount_paise": 499000
+    },
+    "DISPUTE_LOST_BY_DEFAULT": {
+      "count": 9,
+      "amount_paise": 4899100
+    }
+  },
+  "leaks": [
+    {
+      "leak_type": "REFUND_EXCEEDS_PAYMENT",
+      "entity_ids": {
+        "payment_id": "pay_0000011",
+        "refund_id": "ref_0000001"
+      },
+      "amount_paise": 50000,
+      "description": "Refund exceeds original captured amount"
+    },
+    {
+      "leak_type": "REFUND_EXCEEDS_PAYMENT",
+      "entity_ids": {
+        "payment_id": "pay_0000012",
+        "refund_id": "ref_0000002"
+      },
+      "amount_paise": 50000,
+      "description": "Refund exceeds original captured amount"
+    },
+    {
+      "leak_type": "REFUND_EXCEEDS_PAYMENT",
+      "entity_ids": {
+        "payment_id": "pay_0000013",
+        "refund_id": "ref_0000003"
+      },
+      "amount_paise": 50000,
+      "description": "Refund exceeds original captured amount"
+    },
+    {
+      "leak_type": "REFUND_EXCEEDS_PAYMENT",
+      "entity_ids": {
+        "payment_id": "pay_0000014",
+        "refund_id": "ref_0000004"
+      },
+      "amount_paise": 50000,
+      "description": "Refund exceeds original captured amount"
+    },
+    {
+      "leak_type": "REFUND_EXCEEDS_PAYMENT",
+      "entity_ids": {
+        "payment_id": "pay_0000015",
+        "refund_id": "ref_0000005"
+      },
+      "amount_paise": 50000,
+      "description": "Refund exceeds original captured amount"
+    },
+    {
+      "leak_type": "REFUND_EXCEEDS_PAYMENT",
+      "entity_ids": {
+        "payment_id": "pay_0000016",
+        "refund_id": "ref_0000006"
+      },
+      "amount_paise": 50000,
+      "description": "Refund exceeds original captured amount"
+    },
+    {
+      "leak_type": "REFUND_EXCEEDS_PAYMENT",
+      "entity_ids": {
+        "payment_id": "pay_0000017",
+        "refund_id": "ref_0000007"
+      },
+      "amount_paise": 50000,
+      "description": "Refund exceeds original captured amount"
+    },
+    {
+      "leak_type": "REFUND_EXCEEDS_PAYMENT",
+      "entity_ids": {
+        "payment_id": "pay_0000018",
+        "refund_id": "ref_0000008"
+      },
+      "amount_paise": 50000,
+      "description": "Refund exceeds original captured amount"
+    },
+    {
+      "leak_type": "REFUND_EXCEEDS_PAYMENT",
+      "entity_ids": {
+        "payment_id": "pay_0000019",
+        "refund_id": "ref_0000009"
+      },
+      "amount_paise": 50000,
+      "description": "Refund exceeds original captured amount"
+    },
+    {
+      "leak_type": "REFUND_EXCEEDS_PAYMENT",
+      "entity_ids": {
+        "payment_id": "pay_0000020",
+        "refund_id": "ref_0000010"
+      },
+      "amount_paise": 50000,
+      "description": "Refund exceeds original captured amount"
+    },
+    {
+      "leak_type": "DUPLICATE_REFUND",
+      "entity_ids": {
+        "payment_id": "pay_0000031",
+        "refund_ids": [
+          "ref_0000011",
+          "ref_0000012"
+        ]
+      },
+      "amount_paise": 249950,
+      "description": "Duplicate refund processed on payment"
+    },
+    {
+      "leak_type": "DUPLICATE_REFUND",
+      "entity_ids": {
+        "payment_id": "pay_0000032",
+        "refund_ids": [
+          "ref_0000013",
+          "ref_0000014"
+        ]
+      },
+      "amount_paise": 149950,
+      "description": "Duplicate refund processed on payment"
+    },
+    {
+      "leak_type": "DUPLICATE_REFUND",
+      "entity_ids": {
+        "payment_id": "pay_0000033",
+        "refund_ids": [
+          "ref_0000015",
+          "ref_0000016"
+        ]
+      },
+      "amount_paise": 149950,
+      "description": "Duplicate refund processed on payment"
+    },
+    {
+      "leak_type": "DUPLICATE_REFUND",
+      "entity_ids": {
+        "payment_id": "pay_0000034",
+        "refund_ids": [
+          "ref_0000017",
+          "ref_0000018"
+        ]
+      },
+      "amount_paise": 249950,
+      "description": "Duplicate refund processed on payment"
+    },
+    {
+      "leak_type": "DUPLICATE_REFUND",
+      "entity_ids": {
+        "payment_id": "pay_0000035",
+        "refund_ids": [
+          "ref_0000019",
+          "ref_0000020"
+        ]
+      },
+      "amount_paise": 149950,
+      "description": "Duplicate refund processed on payment"
+    },
+    {
+      "leak_type": "DUPLICATE_REFUND",
+      "entity_ids": {
+        "payment_id": "pay_0000036",
+        "refund_ids": [
+          "ref_0000021",
+          "ref_0000022"
+        ]
+      },
+      "amount_paise": 249950,
+      "description": "Duplicate refund processed on payment"
+    },
+    {
+      "leak_type": "DUPLICATE_REFUND",
+      "entity_ids": {
+        "payment_id": "pay_0000037",
+        "refund_ids": [
+          "ref_0000023",
+          "ref_0000024"
+        ]
+      },
+      "amount_paise": 74950,
+      "description": "Duplicate refund processed on payment"
+    },
+    {
+      "leak_type": "DUPLICATE_REFUND",
+      "entity_ids": {
+        "payment_id": "pay_0000038",
+        "refund_ids": [
+          "ref_0000025",
+          "ref_0000026"
+        ]
+      },
+      "amount_paise": 499950,
+      "description": "Duplicate refund processed on payment"
+    },
+    {
+      "leak_type": "DUPLICATE_REFUND",
+      "entity_ids": {
+        "payment_id": "pay_0000039",
+        "refund_ids": [
+          "ref_0000027",
+          "ref_0000028"
+        ]
+      },
+      "amount_paise": 74950,
+      "description": "Duplicate refund processed on payment"
+    },
+    {
+      "leak_type": "DUPLICATE_REFUND",
+      "entity_ids": {
+        "payment_id": "pay_0000040",
+        "refund_ids": [
+          "ref_0000029",
+          "ref_0000030"
+        ]
+      },
+      "amount_paise": 149950,
+      "description": "Duplicate refund processed on payment"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000051"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000052"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000053"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000054"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000055"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000057"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000058"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000059"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000060"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000061"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000062"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000063"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FEE_OVERCHARGE",
+      "entity_ids": {
+        "payment_id": "pay_0000065"
+      },
+      "amount_paise": 25000,
+      "description": "MDR charged above contracted rate"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000071",
+        "payment_id": "pay_0000071"
+      },
+      "amount_paise": 499900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000072",
+        "payment_id": "pay_0000072"
+      },
+      "amount_paise": 999900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000073",
+        "payment_id": "pay_0000073"
+      },
+      "amount_paise": 29900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000074",
+        "payment_id": "pay_0000074"
+      },
+      "amount_paise": 99900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000075",
+        "payment_id": "pay_0000075"
+      },
+      "amount_paise": 299900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000076",
+        "payment_id": "pay_0000076"
+      },
+      "amount_paise": 29900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000077",
+        "payment_id": "pay_0000077"
+      },
+      "amount_paise": 499900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000078",
+        "payment_id": "pay_0000078"
+      },
+      "amount_paise": 99900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000079",
+        "payment_id": "pay_0000079"
+      },
+      "amount_paise": 149900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000080",
+        "payment_id": "pay_0000080"
+      },
+      "amount_paise": 149900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000081",
+        "payment_id": "pay_0000081"
+      },
+      "amount_paise": 99900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000082",
+        "payment_id": "pay_0000082"
+      },
+      "amount_paise": 149900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000083",
+        "payment_id": "pay_0000083"
+      },
+      "amount_paise": 499900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000084",
+        "payment_id": "pay_0000084"
+      },
+      "amount_paise": 29900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "FULFILLED_UNPAID",
+      "entity_ids": {
+        "order_id": "ord_0000085",
+        "payment_id": "pay_0000085"
+      },
+      "amount_paise": 99900,
+      "description": "Order fulfilled despite failed payment"
+    },
+    {
+      "leak_type": "DOUBLE_PAYMENT_SAME_ORDER",
+      "entity_ids": {
+        "order_id": "ord_0000091",
+        "payment_ids": [
+          "pay_0000091",
+          "pay_0020001"
+        ]
+      },
+      "amount_paise": 999900,
+      "description": "Two captured payments for single order without refund"
+    },
+    {
+      "leak_type": "DOUBLE_PAYMENT_SAME_ORDER",
+      "entity_ids": {
+        "order_id": "ord_0000092",
+        "payment_ids": [
+          "pay_0000092",
+          "pay_0020002"
+        ]
+      },
+      "amount_paise": 999900,
+      "description": "Two captured payments for single order without refund"
+    },
+    {
+      "leak_type": "DOUBLE_PAYMENT_SAME_ORDER",
+      "entity_ids": {
+        "order_id": "ord_0000093",
+        "payment_ids": [
+          "pay_0000093",
+          "pay_0020003"
+        ]
+      },
+      "amount_paise": 49900,
+      "description": "Two captured payments for single order without refund"
+    },
+    {
+      "leak_type": "DOUBLE_PAYMENT_SAME_ORDER",
+      "entity_ids": {
+        "order_id": "ord_0000094",
+        "payment_ids": [
+          "pay_0000094",
+          "pay_0020004"
+        ]
+      },
+      "amount_paise": 999900,
+      "description": "Two captured payments for single order without refund"
+    },
+    {
+      "leak_type": "DOUBLE_PAYMENT_SAME_ORDER",
+      "entity_ids": {
+        "order_id": "ord_0000095",
+        "payment_ids": [
+          "pay_0000095",
+          "pay_0020005"
+        ]
+      },
+      "amount_paise": 499900,
+      "description": "Two captured payments for single order without refund"
+    },
+    {
+      "leak_type": "DOUBLE_PAYMENT_SAME_ORDER",
+      "entity_ids": {
+        "order_id": "ord_0000096",
+        "payment_ids": [
+          "pay_0000096",
+          "pay_0020006"
+        ]
+      },
+      "amount_paise": 49900,
+      "description": "Two captured payments for single order without refund"
+    },
+    {
+      "leak_type": "DOUBLE_PAYMENT_SAME_ORDER",
+      "entity_ids": {
+        "order_id": "ord_0000097",
+        "payment_ids": [
+          "pay_0000097",
+          "pay_0020007"
+        ]
+      },
+      "amount_paise": 149900,
+      "description": "Two captured payments for single order without refund"
+    },
+    {
+      "leak_type": "DOUBLE_PAYMENT_SAME_ORDER",
+      "entity_ids": {
+        "order_id": "ord_0000098",
+        "payment_ids": [
+          "pay_0000098",
+          "pay_0020008"
+        ]
+      },
+      "amount_paise": 149900,
+      "description": "Two captured payments for single order without refund"
+    },
+    {
+      "leak_type": "DOUBLE_PAYMENT_SAME_ORDER",
+      "entity_ids": {
+        "order_id": "ord_0000099",
+        "payment_ids": [
+          "pay_0000099",
+          "pay_0020009"
+        ]
+      },
+      "amount_paise": 999900,
+      "description": "Two captured payments for single order without refund"
+    },
+    {
+      "leak_type": "DOUBLE_PAYMENT_SAME_ORDER",
+      "entity_ids": {
+        "order_id": "ord_0000100",
+        "payment_ids": [
+          "pay_0000100",
+          "pay_0020010"
+        ]
+      },
+      "amount_paise": 999900,
+      "description": "Two captured payments for single order without refund"
+    },
+    {
+      "leak_type": "CAPTURED_NOT_SETTLED",
+      "entity_ids": {
+        "payment_id": "pay_0000111"
+      },
+      "amount_paise": 49900,
+      "description": "Captured payment older than window with no settlement item"
+    },
+    {
+      "leak_type": "CAPTURED_NOT_SETTLED",
+      "entity_ids": {
+        "payment_id": "pay_0000112"
+      },
+      "amount_paise": 499900,
+      "description": "Captured payment older than window with no settlement item"
+    },
+    {
+      "leak_type": "CAPTURED_NOT_SETTLED",
+      "entity_ids": {
+        "payment_id": "pay_0000114"
+      },
+      "amount_paise": 149900,
+      "description": "Captured payment older than window with no settlement item"
+    },
+    {
+      "leak_type": "CAPTURED_NOT_SETTLED",
+      "entity_ids": {
+        "payment_id": "pay_0000116"
+      },
+      "amount_paise": 999900,
+      "description": "Captured payment older than window with no settlement item"
+    },
+    {
+      "leak_type": "CAPTURED_NOT_SETTLED",
+      "entity_ids": {
+        "payment_id": "pay_0000117"
+      },
+      "amount_paise": 299900,
+      "description": "Captured payment older than window with no settlement item"
+    },
+    {
+      "leak_type": "CAPTURED_NOT_SETTLED",
+      "entity_ids": {
+        "payment_id": "pay_0000118"
+      },
+      "amount_paise": 149900,
+      "description": "Captured payment older than window with no settlement item"
+    },
+    {
+      "leak_type": "CAPTURED_NOT_SETTLED",
+      "entity_ids": {
+        "payment_id": "pay_0000120"
+      },
+      "amount_paise": 299900,
+      "description": "Captured payment older than window with no settlement item"
+    },
+    {
+      "leak_type": "CAPTURED_NOT_SETTLED",
+      "entity_ids": {
+        "payment_id": "pay_0000121"
+      },
+      "amount_paise": 49900,
+      "description": "Captured payment older than window with no settlement item"
+    },
+    {
+      "leak_type": "CAPTURED_NOT_SETTLED",
+      "entity_ids": {
+        "payment_id": "pay_0000122"
+      },
+      "amount_paise": 299900,
+      "description": "Captured payment older than window with no settlement item"
+    },
+    {
+      "leak_type": "CAPTURED_NOT_SETTLED",
+      "entity_ids": {
+        "payment_id": "pay_0000123"
+      },
+      "amount_paise": 149900,
+      "description": "Captured payment older than window with no settlement item"
+    },
+    {
+      "leak_type": "CAPTURED_NOT_SETTLED",
+      "entity_ids": {
+        "payment_id": "pay_0000124"
+      },
+      "amount_paise": 299900,
+      "description": "Captured payment older than window with no settlement item"
+    },
+    {
+      "leak_type": "CAPTURED_NOT_SETTLED",
+      "entity_ids": {
+        "payment_id": "pay_0000125"
+      },
+      "amount_paise": 149900,
+      "description": "Captured payment older than window with no settlement item"
+    },
+    {
+      "leak_type": "PLAN_PRICE_DRIFT",
+      "entity_ids": {
+        "invoice_id": "inv_000006",
+        "subscription_id": "sub_000006"
+      },
+      "amount_paise": 100000,
+      "description": "Subscription billed less than plan rate"
+    },
+    {
+      "leak_type": "PLAN_PRICE_DRIFT",
+      "entity_ids": {
+        "invoice_id": "inv_000007",
+        "subscription_id": "sub_000007"
+      },
+      "amount_paise": 100000,
+      "description": "Subscription billed less than plan rate"
+    },
+    {
+      "leak_type": "PLAN_PRICE_DRIFT",
+      "entity_ids": {
+        "invoice_id": "inv_000008",
+        "subscription_id": "sub_000008"
+      },
+      "amount_paise": 100000,
+      "description": "Subscription billed less than plan rate"
+    },
+    {
+      "leak_type": "PLAN_PRICE_DRIFT",
+      "entity_ids": {
+        "invoice_id": "inv_000009",
+        "subscription_id": "sub_000009"
+      },
+      "amount_paise": 100000,
+      "description": "Subscription billed less than plan rate"
+    },
+    {
+      "leak_type": "PLAN_PRICE_DRIFT",
+      "entity_ids": {
+        "invoice_id": "inv_000010",
+        "subscription_id": "sub_000010"
+      },
+      "amount_paise": 100000,
+      "description": "Subscription billed less than plan rate"
+    },
+    {
+      "leak_type": "PLAN_PRICE_DRIFT",
+      "entity_ids": {
+        "invoice_id": "inv_000011",
+        "subscription_id": "sub_000011"
+      },
+      "amount_paise": 100000,
+      "description": "Subscription billed less than plan rate"
+    },
+    {
+      "leak_type": "PLAN_PRICE_DRIFT",
+      "entity_ids": {
+        "invoice_id": "inv_000012",
+        "subscription_id": "sub_000012"
+      },
+      "amount_paise": 100000,
+      "description": "Subscription billed less than plan rate"
+    },
+    {
+      "leak_type": "PLAN_PRICE_DRIFT",
+      "entity_ids": {
+        "invoice_id": "inv_000013",
+        "subscription_id": "sub_000013"
+      },
+      "amount_paise": 100000,
+      "description": "Subscription billed less than plan rate"
+    },
+    {
+      "leak_type": "PLAN_PRICE_DRIFT",
+      "entity_ids": {
+        "invoice_id": "inv_000014",
+        "subscription_id": "sub_000014"
+      },
+      "amount_paise": 100000,
+      "description": "Subscription billed less than plan rate"
+    },
+    {
+      "leak_type": "PLAN_PRICE_DRIFT",
+      "entity_ids": {
+        "invoice_id": "inv_000015",
+        "subscription_id": "sub_000015"
+      },
+      "amount_paise": 100000,
+      "description": "Subscription billed less than plan rate"
+    },
+    {
+      "leak_type": "BILLING_AFTER_CANCELLATION",
+      "entity_ids": {
+        "subscription_id": "sub_000021",
+        "invoice_id": "inv_000501"
+      },
+      "amount_paise": 49900,
+      "description": "Invoice paid after subscription cancellation date"
+    },
+    {
+      "leak_type": "BILLING_AFTER_CANCELLATION",
+      "entity_ids": {
+        "subscription_id": "sub_000022",
+        "invoice_id": "inv_000502"
+      },
+      "amount_paise": 49900,
+      "description": "Invoice paid after subscription cancellation date"
+    },
+    {
+      "leak_type": "BILLING_AFTER_CANCELLATION",
+      "entity_ids": {
+        "subscription_id": "sub_000023",
+        "invoice_id": "inv_000503"
+      },
+      "amount_paise": 49900,
+      "description": "Invoice paid after subscription cancellation date"
+    },
+    {
+      "leak_type": "BILLING_AFTER_CANCELLATION",
+      "entity_ids": {
+        "subscription_id": "sub_000024",
+        "invoice_id": "inv_000504"
+      },
+      "amount_paise": 49900,
+      "description": "Invoice paid after subscription cancellation date"
+    },
+    {
+      "leak_type": "BILLING_AFTER_CANCELLATION",
+      "entity_ids": {
+        "subscription_id": "sub_000025",
+        "invoice_id": "inv_000505"
+      },
+      "amount_paise": 49900,
+      "description": "Invoice paid after subscription cancellation date"
+    },
+    {
+      "leak_type": "BILLING_AFTER_CANCELLATION",
+      "entity_ids": {
+        "subscription_id": "sub_000026",
+        "invoice_id": "inv_000506"
+      },
+      "amount_paise": 49900,
+      "description": "Invoice paid after subscription cancellation date"
+    },
+    {
+      "leak_type": "BILLING_AFTER_CANCELLATION",
+      "entity_ids": {
+        "subscription_id": "sub_000027",
+        "invoice_id": "inv_000507"
+      },
+      "amount_paise": 49900,
+      "description": "Invoice paid after subscription cancellation date"
+    },
+    {
+      "leak_type": "BILLING_AFTER_CANCELLATION",
+      "entity_ids": {
+        "subscription_id": "sub_000028",
+        "invoice_id": "inv_000508"
+      },
+      "amount_paise": 49900,
+      "description": "Invoice paid after subscription cancellation date"
+    },
+    {
+      "leak_type": "BILLING_AFTER_CANCELLATION",
+      "entity_ids": {
+        "subscription_id": "sub_000029",
+        "invoice_id": "inv_000509"
+      },
+      "amount_paise": 49900,
+      "description": "Invoice paid after subscription cancellation date"
+    },
+    {
+      "leak_type": "BILLING_AFTER_CANCELLATION",
+      "entity_ids": {
+        "subscription_id": "sub_000030",
+        "invoice_id": "inv_000510"
+      },
+      "amount_paise": 49900,
+      "description": "Invoice paid after subscription cancellation date"
+    },
+    {
+      "leak_type": "DISPUTE_LOST_BY_DEFAULT",
+      "entity_ids": {
+        "dispute_id": "disp_00001",
+        "payment_id": "pay_0000006"
+      },
+      "amount_paise": 99900,
+      "description": "Dispute response deadline passed without action"
+    },
+    {
+      "leak_type": "DISPUTE_LOST_BY_DEFAULT",
+      "entity_ids": {
+        "dispute_id": "disp_00002",
+        "payment_id": "pay_0000011"
+      },
+      "amount_paise": 499900,
+      "description": "Dispute response deadline passed without action"
+    },
+    {
+      "leak_type": "DISPUTE_LOST_BY_DEFAULT",
+      "entity_ids": {
+        "dispute_id": "disp_00003",
+        "payment_id": "pay_0000016"
+      },
+      "amount_paise": 499900,
+      "description": "Dispute response deadline passed without action"
+    },
+    {
+      "leak_type": "DISPUTE_LOST_BY_DEFAULT",
+      "entity_ids": {
+        "dispute_id": "disp_00004",
+        "payment_id": "pay_0000021"
+      },
+      "amount_paise": 299900,
+      "description": "Dispute response deadline passed without action"
+    },
+    {
+      "leak_type": "DISPUTE_LOST_BY_DEFAULT",
+      "entity_ids": {
+        "dispute_id": "disp_00005",
+        "payment_id": "pay_0000026"
+      },
+      "amount_paise": 999900,
+      "description": "Dispute response deadline passed without action"
+    },
+    {
+      "leak_type": "DISPUTE_LOST_BY_DEFAULT",
+      "entity_ids": {
+        "dispute_id": "disp_00006",
+        "payment_id": "pay_0000031"
+      },
+      "amount_paise": 499900,
+      "description": "Dispute response deadline passed without action"
+    },
+    {
+      "leak_type": "DISPUTE_LOST_BY_DEFAULT",
+      "entity_ids": {
+        "dispute_id": "disp_00007",
+        "payment_id": "pay_0000036"
+      },
+      "amount_paise": 499900,
+      "description": "Dispute response deadline passed without action"
+    },
+    {
+      "leak_type": "DISPUTE_LOST_BY_DEFAULT",
+      "entity_ids": {
+        "dispute_id": "disp_00008",
+        "payment_id": "pay_0000041"
+      },
+      "amount_paise": 999900,
+      "description": "Dispute response deadline passed without action"
+    },
+    {
+      "leak_type": "DISPUTE_LOST_BY_DEFAULT",
+      "entity_ids": {
+        "dispute_id": "disp_00009",
+        "payment_id": "pay_0000046"
+      },
+      "amount_paise": 499900,
+      "description": "Dispute response deadline passed without action"
+    }
+  ]
+}
