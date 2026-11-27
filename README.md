@@ -1,5 +1,7 @@
 # Recoup — AI Revenue Recovery System
 
+[![CI](https://github.com/arxnc/recoup/actions/workflows/ci.yml/badge.svg)](https://github.com/arxnc/recoup/actions/workflows/ci.yml)
+
 Recoup finds revenue a merchant has already lost inside their payment ledgers, proves each finding with exact DuckDB SQL queries and primary key evidence rows, and generates actionable recovery payloads. Built for merchant finance and reconciliation teams, it eliminates both manual audit backlog and hallucinated AI metrics.
 
 Submitted for **Razorpay Hackathon — Track 3 (AI Revenue Recovery)**.
@@ -18,9 +20,9 @@ Submitted for **Razorpay Hackathon — Track 3 (AI Revenue Recovery)**.
 | **Precision** | **100.00%** | 100.00% – 100.00% |
 | **Recall** | **100.00%** | 100.00% – 100.00% |
 | **Rupee Recall** | **100.00%** | Recovered planted leak value |
-| **Amount Accuracy** | **89.56%** | Exact matched paise accuracy |
-| **Planted Recoverable Revenue** | **₹239,589.00** | Primary benchmark seed |
-| **Detected Recoverable Revenue** | **₹239,589.00** | True positive matched value |
+| **Amount Accuracy** | **100.00%** | Exact matched paise accuracy |
+| **Planted Recoverable Revenue** | **₹237,185.00** | Primary benchmark seed |
+| **Detected Recoverable Revenue** | **₹237,185.00** | True positive matched value |
 | **False Positives / 100k Rows** | **0.00** | Clean dataset rate |
 
 ### Real Noise Degradation Benchmark (30% Row Perturbation)
@@ -107,6 +109,44 @@ Recoup deploys as a unified Vercel application:
   - `RAZORPAY_KEY_ID`: Razorpay Test Key ID (simulated fallback when absent).
   - `RAZORPAY_KEY_SECRET`: Razorpay Test Key Secret.
   - `ALLOWED_ORIGINS`: Comma-separated list of allowed CORS origins.
+
+---
+
+## Testing
+
+Recoup maintains a production-grade automated testing setup with deterministic execution, zero sleeps, and zero retries (`retries: 0`):
+
+```bash
+# 1. Run Python unit, AST guard, agent, and evaluation gate tests (52 tests)
+make test
+
+# 2. Run multi-seed benchmark evaluation harness (seeds 42, 43, 44)
+make eval
+
+# 3. Verify benchmark evaluation results against production quality gate
+python scripts/check_eval_gate.py
+
+# 4. Run end-to-end and API Playwright test suite across Desktop and Mobile projects (48 tests)
+cd e2e && npx playwright test
+
+# 5. Run smoke test subset against local or deployed URL
+cd e2e && npx playwright test --grep @smoke
+
+# 6. Run smoke tests against a deployed URL (e.g. Vercel preview)
+cd e2e && E2E_BASE_URL="https://recoup.vercel.app" npx playwright test --grep @smoke
+```
+
+### Continuous Integration (GitHub Actions)
+Every pull request and push to `main` triggers `.github/workflows/ci.yml`:
+- **Job `python`**: Runs under Python 3.12 with pip cache; executes `pytest tests/ -q`, runs `make eval` across all three seeds, enforces the evaluation gate via `check_eval_gate.py`, and posts gate metrics to `$GITHUB_STEP_SUMMARY`.
+- **Job `ui`**: Runs under Node 20 with npm cache; executes `npm ci`, `npm run lint`, and `npm run build`, uploading the built assets as an artifact.
+- **Job `e2e`**: Runs on Chromium across both `desktop` (1280x800) and `mobile` (390x844) projects, serving the built UI with Vite preview and the FastAPI backend with replay cache. Automatically uploads traces and HTML reports on failure.
+- **Post-Deploy Smoke**: `.github/workflows/post-deploy-smoke.yml` executes `@smoke` tests on demand via `workflow_dispatch` against any target `base_url`.
+
+For comprehensive details on test layers, quality gates, release criteria, and historical bug remediations, see:
+- [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) — Testing pyramid, protection boundaries, and determinism guarantees
+- [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) — Pre-release regression checklist and GO/NO-GO criteria
+- [docs/BUGS.md](docs/BUGS.md) — Defect log detailing baseline defects, technical root causes, and empirical before/after metrics
 
 ---
 
