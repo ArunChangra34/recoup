@@ -359,6 +359,9 @@ code, pre {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
 }
 
 .eval-table-title {

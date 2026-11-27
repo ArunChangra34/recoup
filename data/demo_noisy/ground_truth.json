@@ -1,6 +1,6 @@
 {
   "total_leaks": 99,
-  "total_amount_paise": 23958900,
+  "total_amount_paise": 23718500,
   "total_hard_negatives": 70,
   "leaks_by_type": {
     "REFUND_EXCEEDS_PAYMENT": {
@@ -29,7 +29,7 @@
     },
     "PLAN_PRICE_DRIFT": {
       "count": 10,
-      "amount_paise": 1000000
+      "amount_paise": 759600
     },
     "BILLING_AFTER_CANCELLATION": {
       "count": 10,
@@ -1350,7 +1350,7 @@
         "invoice_id": "inv_000525",
         "subscription_id": "sub_000010"
       },
-      "amount_paise": 100000,
+      "amount_paise": 39900,
       "description": "Subscription billed less than plan rate"
     },
     {
@@ -1368,7 +1368,7 @@
         "invoice_id": "inv_000527",
         "subscription_id": "sub_000012"
       },
-      "amount_paise": 100000,
+      "amount_paise": 39900,
       "description": "Subscription billed less than plan rate"
     },
     {
@@ -1386,7 +1386,7 @@
         "invoice_id": "inv_000529",
         "subscription_id": "sub_000014"
       },
-      "amount_paise": 100000,
+      "amount_paise": 39900,
       "description": "Subscription billed less than plan rate"
     },
     {
@@ -1395,7 +1395,7 @@
         "invoice_id": "inv_000530",
         "subscription_id": "sub_000015"
       },
-      "amount_paise": 100000,
+      "amount_paise": 39900,
       "description": "Subscription billed less than plan rate"
     },
     {

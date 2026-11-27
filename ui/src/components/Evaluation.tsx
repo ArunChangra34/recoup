@@ -63,7 +63,7 @@ export function Evaluation() {
         </div>
       </div>
 
-      <div className="eval-table-container">
+      <div className="eval-table-container" tabIndex={0} role="region" aria-label="Per-leak-type breakdown table">
         <h3 className="eval-table-title">Per-Leak-Type Breakdown (Seed 42)</h3>
         <table className="plain-table">
           <thead>
