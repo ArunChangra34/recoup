@@ -121,3 +121,66 @@ def test_rejected_endpoint(client):
     assert len(data["rejected"]) == 1
     assert data["rejected"][0]["title"] == "Bad idea"
     assert data["agent_status"] == "replayed"
+
+def test_findings_limit_above_200_returns_422(client):
+    res = client.get("/api/findings?limit=201")
+    assert res.status_code == 422
+    assert "detail" in res.json()
+
+def test_findings_negative_offset_returns_422(client):
+    res = client.get("/api/findings?offset=-1")
+    assert res.status_code == 422
+    assert "detail" in res.json()
+
+def test_wrong_http_method_returns_405(client):
+    res = client.post("/api/summary")
+    assert res.status_code == 405
+
+def test_disallowed_origin_gets_no_cors_allow_header(client):
+    res = client.get("/api/health", headers={"Origin": "https://malicious-site.example.com"})
+    assert res.status_code == 200
+    assert res.headers.get("access-control-allow-origin") != "https://malicious-site.example.com"
+
+def test_money_invariants_across_api(client):
+    summary = client.get("/api/summary").json()
+    groups = client.get("/api/groups").json()
+    findings = client.get("/api/findings?limit=200").json()
+
+    # every amount_paise is an integer > 0
+    assert summary["total_recoverable_paise"] > 0
+    for g in groups["groups"]:
+        assert isinstance(g["total_paise"], int)
+        assert g["total_paise"] > 0
+    for f in findings["findings"]:
+        assert isinstance(f["amount_paise"], int)
+        assert f["amount_paise"] > 0
+        assert f["sql"].strip() != ""
+        assert len(f["evidence"]) > 0
+        assert f["evidence"][0]["primary_key_value"] is not None
+
+    # sum of /api/groups total_paise equals /api/summary total_paise
+    groups_sum = sum(g["total_paise"] for g in groups["groups"])
+    assert groups_sum == summary["total_recoverable_paise"]
+
+    # sum over all paginated /api/findings equals the same total
+    findings_sum = sum(f["amount_paise"] for f in findings["findings"])
+    assert findings_sum == summary["total_recoverable_paise"]
+
+def test_resilience_agent_unavailable_returns_200_on_all_endpoints():
+    mock_state = AppState(
+        findings=[],
+        rejected=[],
+        agent_status="unavailable"
+    )
+    app.dependency_overrides[get_state] = lambda: mock_state
+    try:
+        with TestClient(app) as c:
+            for endpoint in ["/api/health", "/api/summary", "/api/groups", "/api/findings", "/api/rejected"]:
+                res = c.get(endpoint)
+                assert res.status_code == 200, f"{endpoint} returned {res.status_code}"
+            # /api/eval returns 200 if eval file exists
+            res_eval = c.get("/api/eval")
+            assert res_eval.status_code in (200, 404)
+    finally:
+        app.dependency_overrides.clear()
+

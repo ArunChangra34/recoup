@@ -80,6 +80,26 @@ class RejectedResponse(BaseModel):
     rejected: List[RejectedHypothesis]
     agent_status: str
 
+class EvalResponse(BaseModel):
+    git_commit: str
+    timestamp: str
+    seeds: List[int]
+    summary: Dict[str, Any]
+    precision: float
+    recall: float
+    f1: float
+    rupee_recall: float
+    amount_accuracy: float
+    false_positives_per_100k_rows: float
+    total_planted_leaks: int
+    total_detected_leaks: int
+    total_planted_amount_inr: float
+    total_detected_amount_inr: float
+    clean_run: Dict[str, Any]
+    noisy_run: Dict[str, Any]
+    by_leak_type: Dict[str, Any]
+    per_seed_runs: List[Dict[str, Any]]
+
 class RecoveryResponse(BaseModel):
     finding_id: str
     leak_type: str
@@ -271,7 +291,7 @@ def get_rejected(state: AppState = Depends(get_state)):
     ]
     return RejectedResponse(rejected=rejected_list, agent_status=state.agent_status)
 
-@app.get("/api/eval")
+@app.get("/api/eval", response_model=EvalResponse)
 def get_eval():
     if EVAL_RESULTS_FILE.exists():
         with open(EVAL_RESULTS_FILE, "r") as f:
