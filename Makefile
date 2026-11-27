@@ -24,6 +24,9 @@ test:
 eval:
 	python eval/run_eval.py
 
+record-agent:
+	python -m recoup.discovery.record
+
 ui-build:
 	cd ui && npm install && npm run build
 

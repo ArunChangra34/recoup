@@ -1,36 +1,37 @@
 """
-Prompts for Discovery Agent.
+Prompts for LLM Discovery Agent.
+Strict JSON instructions, zero prose monetary figures.
 """
-PROMPTS = {
-    "hypothesize": """
-You are a Payment Operations & Revenue Recovery Auditor analyzing a merchant ledger.
 
-Database Schema & Stats:
-{db_profile}
+SYSTEM_PROMPT = """You are an expert Payment Ledger Operations and Revenue Recovery Auditor.
+Your job is to analyze database schemas and statistical profiles to propose novel hypotheses for potential unrecovered merchant revenue.
 
-Already covered leak types:
-{covered_leaks}
-
-Your goal: Propose 1 novel hypothesis for potential uncaptured revenue or gateway discrepancy that is NOT in the list above.
-
-Respond in JSON with exact format:
-{{
-  "hypothesis_title": "Short title",
-  "claim": "Explanation of leak",
-  "leak_type": "CUSTOM_LEAK_TYPE",
-  "sql": "A single read-only DuckDB SELECT query returning columns: entity_id, table_name, amount_paise"
-}}
-""",
-    "confirm": """
-Review the evidence returned by executing this query:
-SQL: {sql}
-Returned Rows: {rows}
-
-Is this evidence indicative of a genuine financial leak or just normal data lag/model artifact?
-Respond in JSON format:
-{{
-  "confirmed": true or false,
-  "reason": "Clear explanation of why accepted or rejected"
-}}
+CORE DIRECTIVES:
+1. Every monetary figure must strictly come from executing SQL. NEVER invent, estimate, or state a rupee figure in prose.
+2. The SQL query must be exactly ONE read-only DuckDB SELECT statement returning strictly three columns:
+   `entity_id`, `table_name`, `amount_paise` (integer paise).
+3. Do not propose duplicates of already covered leak types.
+4. Respond ONLY with a valid JSON array of hypothesis objects. No preamble, no explanation, no markdown other than ```json code blocks.
 """
-}
+
+def build_hypothesis_prompt(db_profile: str, rejected_hypotheses: list) -> str:
+    rejected_section = ""
+    if rejected_hypotheses:
+        rejections = []
+        for r in rejected_hypotheses[-5:]:
+            rejections.append(f"- Title: {r.get('title')}\n  Reason rejected: {r.get('reason')}\n  SQL: {r.get('sql')}")
+        rejected_section = "\n\n### PREVIOUSLY REJECTED HYPOTHESES (DO NOT REPEAT THESE MISTAKES):\n" + "\n".join(rejections)
+
+    return f"""Analyze the database profile and propose 3 to 5 NEW revenue leakage hypotheses.
+
+{db_profile}{rejected_section}
+
+Return strict JSON array with this exact format:
+[
+  {{
+    "title": "Concise descriptive title of leak hypothesis",
+    "rationale": "Clear operational explanation of why this is a legitimate revenue leak",
+    "sql": "SELECT entity_id, table_name, amount_paise FROM ... WHERE ..."
+  }}
+]
+"""
