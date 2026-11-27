@@ -19,3 +19,4 @@ def load_dataset_into_db(db_manager: DBManager, data_dir: str):
         else:
             # Create empty table structure fallback if file empty
             pass
+    db_manager.finalize()
