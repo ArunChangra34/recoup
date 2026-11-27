@@ -65,15 +65,21 @@ export interface RecoveryActionResponse {
   status: string
 }
 
+const API_BASE = (typeof globalThis !== 'undefined' && (globalThis as any).process?.env?.BACKEND_URL)
+  ? (globalThis as any).process.env.BACKEND_URL.replace(/\/$/, '')
+  : (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_BACKEND_URL
+    ? (import.meta as any).env.VITE_BACKEND_URL.replace(/\/$/, '')
+    : '')
+
 export async function fetchSummary(): Promise<SummaryData> {
-  const res = await fetch('/api/summary')
+  const res = await fetch(`${API_BASE}/api/summary`)
   if (!res.ok) throw new Error('Failed to load summary')
   return res.json()
 }
 
 export async function fetchGroups(source?: string): Promise<{ groups: LeakGroupItem[] }> {
-  const url = source && source !== 'All' ? `/api/groups?source=${source.toLowerCase()}` : '/api/groups'
-  const res = await fetch(url)
+  const path = source && source !== 'All' ? `/api/groups?source=${source.toLowerCase()}` : '/api/groups'
+  const res = await fetch(`${API_BASE}${path}`)
   if (!res.ok) throw new Error('Failed to load groups')
   return res.json()
 }
@@ -90,25 +96,25 @@ export async function fetchFindings(
   params.set('limit', String(limit))
   params.set('offset', String(offset))
   
-  const res = await fetch(`/api/findings?${params.toString()}`)
+  const res = await fetch(`${API_BASE}/api/findings?${params.toString()}`)
   if (!res.ok) throw new Error('Failed to load findings')
   return res.json()
 }
 
 export async function fetchRejected(): Promise<RejectedData> {
-  const res = await fetch('/api/rejected')
+  const res = await fetch(`${API_BASE}/api/rejected`)
   if (!res.ok) throw new Error('Failed to load rejected hypotheses')
   return res.json()
 }
 
 export async function fetchEval(): Promise<Record<string, any>> {
-  const res = await fetch('/api/eval')
+  const res = await fetch(`${API_BASE}/api/eval`)
   if (!res.ok) throw new Error('Failed to load evaluation results')
   return res.json()
 }
 
 export async function createRecoveryAction(findingId: string): Promise<RecoveryActionResponse> {
-  const res = await fetch(`/api/recovery/${findingId}`, {
+  const res = await fetch(`${API_BASE}/api/recovery/${findingId}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({})
