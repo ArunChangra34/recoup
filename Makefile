@@ -1,4 +1,5 @@
 PYTHON ?= python3
+export PYTHONPATH := .
 .PHONY: setup generate-data test eval demo ui dev clean
 
 setup:

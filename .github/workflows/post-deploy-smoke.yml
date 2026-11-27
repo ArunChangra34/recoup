@@ -1,0 +1,46 @@
+name: Post-Deploy Smoke Tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Base URL of deployed environment (e.g., https://recoup.vercel.app)'
+        required: true
+        type: string
+
+jobs:
+  smoke:
+    name: Smoke Tests against Deployed Target
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: e2e/package-lock.json
+
+      - name: Install e2e dependencies
+        working-directory: e2e
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        working-directory: e2e
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright smoke tests against target URL
+        working-directory: e2e
+        env:
+          E2E_BASE_URL: ${{ inputs.base_url }}
+        run: npx playwright test --grep @smoke
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-smoke-report
+          path: |
+            e2e/playwright-report
+            e2e/test-results

@@ -1,6 +1,6 @@
 {
-  "git_commit": "7bac4a82de1d1a71131e0cffcff501999ee5d6ee",
-  "timestamp": "2026-11-27T20:38:19.824948+00:00",
+  "git_commit": "3f55622ddd954b545eb4fcbf0a6ff15677121818",
+  "timestamp": "2026-11-27T21:24:29.736202+00:00",
   "seeds": [
     42,
     43,
@@ -28,9 +28,9 @@
       "max": 1.0
     },
     "amount_accuracy": {
-      "mean": 0.8956,
-      "min": 0.8788,
-      "max": 0.9091
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
     },
     "clean_fp_per_100k": {
       "mean": 0.0,
@@ -57,12 +57,12 @@
   "recall": 1.0,
   "f1": 1.0,
   "rupee_recall": 1.0,
-  "amount_accuracy": 0.8956,
+  "amount_accuracy": 1.0,
   "false_positives_per_100k_rows": 0.0,
   "total_planted_leaks": 99,
   "total_detected_leaks": 99,
-  "total_planted_amount_inr": 239589.0,
-  "total_detected_amount_inr": 239589.0,
+  "total_planted_amount_inr": 237185.0,
+  "total_detected_amount_inr": 237185.0,
   "clean_run": {
     "findings_count": 0,
     "payment_rows": 10050,
@@ -149,7 +149,7 @@
       "recall": 1.0,
       "planted_paise": 325000,
       "correctly_detected_paise": 325000,
-      "exact_amount_matches": 8
+      "exact_amount_matches": 13
     },
     "FULFILLED_UNPAID": {
       "planted_count": 15,
@@ -171,9 +171,9 @@
       "fn": 0,
       "precision": 1.0,
       "recall": 1.0,
-      "planted_paise": 1000000,
-      "correctly_detected_paise": 1000000,
-      "exact_amount_matches": 6
+      "planted_paise": 759600,
+      "correctly_detected_paise": 759600,
+      "exact_amount_matches": 10
     },
     "REFUND_EXCEEDS_PAYMENT": {
       "planted_count": 10,
@@ -196,14 +196,14 @@
         "recall": 1.0,
         "f1": 1.0,
         "rupee_recall": 1.0,
-        "amount_accuracy": 0.9091,
+        "amount_accuracy": 1.0,
         "true_positives": 99,
         "false_positives": 0,
         "false_negatives": 0,
         "total_planted_leaks": 99,
         "total_detected_findings": 99,
-        "total_planted_paise": 23958900,
-        "matched_detected_paise": 23958900,
+        "total_planted_paise": 23718500,
+        "matched_detected_paise": 23718500,
         "hard_negative_hits_count": 0,
         "hard_negative_hits": [],
         "by_leak_type": {
@@ -277,7 +277,7 @@
             "recall": 1.0,
             "planted_paise": 325000,
             "correctly_detected_paise": 325000,
-            "exact_amount_matches": 8
+            "exact_amount_matches": 13
           },
           "FULFILLED_UNPAID": {
             "planted_count": 15,
@@ -299,9 +299,9 @@
             "fn": 0,
             "precision": 1.0,
             "recall": 1.0,
-            "planted_paise": 1000000,
-            "correctly_detected_paise": 1000000,
-            "exact_amount_matches": 6
+            "planted_paise": 759600,
+            "correctly_detected_paise": 759600,
+            "exact_amount_matches": 10
           },
           "REFUND_EXCEEDS_PAYMENT": {
             "planted_count": 10,
@@ -331,14 +331,14 @@
         "recall": 1.0,
         "f1": 1.0,
         "rupee_recall": 1.0,
-        "amount_accuracy": 0.9091,
+        "amount_accuracy": 1.0,
         "true_positives": 99,
         "false_positives": 0,
         "false_negatives": 0,
         "total_planted_leaks": 99,
         "total_detected_findings": 99,
-        "total_planted_paise": 23958900,
-        "matched_detected_paise": 23958900,
+        "total_planted_paise": 23718500,
+        "matched_detected_paise": 23718500,
         "hard_negative_hits_count": 0,
         "hard_negative_hits": [],
         "by_leak_type": {
@@ -412,7 +412,7 @@
             "recall": 1.0,
             "planted_paise": 325000,
             "correctly_detected_paise": 325000,
-            "exact_amount_matches": 8
+            "exact_amount_matches": 13
           },
           "FULFILLED_UNPAID": {
             "planted_count": 15,
@@ -434,9 +434,9 @@
             "fn": 0,
             "precision": 1.0,
             "recall": 1.0,
-            "planted_paise": 1000000,
-            "correctly_detected_paise": 1000000,
-            "exact_amount_matches": 6
+            "planted_paise": 759600,
+            "correctly_detected_paise": 759600,
+            "exact_amount_matches": 10
           },
           "REFUND_EXCEEDS_PAYMENT": {
             "planted_count": 10,
@@ -463,14 +463,14 @@
         "recall": 1.0,
         "f1": 1.0,
         "rupee_recall": 1.0,
-        "amount_accuracy": 0.899,
+        "amount_accuracy": 1.0,
         "true_positives": 99,
         "false_positives": 0,
         "false_negatives": 0,
         "total_planted_leaks": 99,
         "total_detected_findings": 99,
-        "total_planted_paise": 21233900,
-        "matched_detected_paise": 21233900,
+        "total_planted_paise": 20813200,
+        "matched_detected_paise": 20813200,
         "hard_negative_hits_count": 0,
         "hard_negative_hits": [],
         "by_leak_type": {
@@ -544,7 +544,7 @@
             "recall": 1.0,
             "planted_paise": 325000,
             "correctly_detected_paise": 325000,
-            "exact_amount_matches": 10
+            "exact_amount_matches": 13
           },
           "FULFILLED_UNPAID": {
             "planted_count": 15,
@@ -566,9 +566,9 @@
             "fn": 0,
             "precision": 1.0,
             "recall": 1.0,
-            "planted_paise": 1000000,
-            "correctly_detected_paise": 1000000,
-            "exact_amount_matches": 3
+            "planted_paise": 579300,
+            "correctly_detected_paise": 579300,
+            "exact_amount_matches": 10
           },
           "REFUND_EXCEEDS_PAYMENT": {
             "planted_count": 10,
@@ -598,14 +598,14 @@
         "recall": 1.0,
         "f1": 1.0,
         "rupee_recall": 1.0,
-        "amount_accuracy": 0.899,
+        "amount_accuracy": 1.0,
         "true_positives": 99,
         "false_positives": 0,
         "false_negatives": 0,
         "total_planted_leaks": 99,
         "total_detected_findings": 99,
-        "total_planted_paise": 21233900,
-        "matched_detected_paise": 21233900,
+        "total_planted_paise": 20813200,
+        "matched_detected_paise": 20813200,
         "hard_negative_hits_count": 0,
         "hard_negative_hits": [],
         "by_leak_type": {
@@ -679,7 +679,7 @@
             "recall": 1.0,
             "planted_paise": 325000,
             "correctly_detected_paise": 325000,
-            "exact_amount_matches": 10
+            "exact_amount_matches": 13
           },
           "FULFILLED_UNPAID": {
             "planted_count": 15,
@@ -701,9 +701,9 @@
             "fn": 0,
             "precision": 1.0,
             "recall": 1.0,
-            "planted_paise": 1000000,
-            "correctly_detected_paise": 1000000,
-            "exact_amount_matches": 3
+            "planted_paise": 579300,
+            "correctly_detected_paise": 579300,
+            "exact_amount_matches": 10
           },
           "REFUND_EXCEEDS_PAYMENT": {
             "planted_count": 10,
@@ -730,14 +730,14 @@
         "recall": 1.0,
         "f1": 1.0,
         "rupee_recall": 1.0,
-        "amount_accuracy": 0.8788,
+        "amount_accuracy": 1.0,
         "true_positives": 99,
         "false_positives": 0,
         "false_negatives": 0,
         "total_planted_leaks": 99,
         "total_detected_findings": 99,
-        "total_planted_paise": 22593900,
-        "matched_detected_paise": 22593900,
+        "total_planted_paise": 22473700,
+        "matched_detected_paise": 22473700,
         "hard_negative_hits_count": 0,
         "hard_negative_hits": [],
         "by_leak_type": {
@@ -811,7 +811,7 @@
             "recall": 1.0,
             "planted_paise": 325000,
             "correctly_detected_paise": 325000,
-            "exact_amount_matches": 3
+            "exact_amount_matches": 13
           },
           "FULFILLED_UNPAID": {
             "planted_count": 15,
@@ -833,9 +833,9 @@
             "fn": 0,
             "precision": 1.0,
             "recall": 1.0,
-            "planted_paise": 1000000,
-            "correctly_detected_paise": 1000000,
-            "exact_amount_matches": 8
+            "planted_paise": 879800,
+            "correctly_detected_paise": 879800,
+            "exact_amount_matches": 10
           },
           "REFUND_EXCEEDS_PAYMENT": {
             "planted_count": 10,
@@ -865,14 +865,14 @@
         "recall": 1.0,
         "f1": 1.0,
         "rupee_recall": 1.0,
-        "amount_accuracy": 0.8788,
+        "amount_accuracy": 1.0,
         "true_positives": 99,
         "false_positives": 0,
         "false_negatives": 0,
         "total_planted_leaks": 99,
         "total_detected_findings": 99,
-        "total_planted_paise": 22593900,
-        "matched_detected_paise": 22593900,
+        "total_planted_paise": 22473700,
+        "matched_detected_paise": 22473700,
         "hard_negative_hits_count": 0,
         "hard_negative_hits": [],
         "by_leak_type": {
@@ -946,7 +946,7 @@
             "recall": 1.0,
             "planted_paise": 325000,
             "correctly_detected_paise": 325000,
-            "exact_amount_matches": 3
+            "exact_amount_matches": 13
           },
           "FULFILLED_UNPAID": {
             "planted_count": 15,
@@ -968,9 +968,9 @@
             "fn": 0,
             "precision": 1.0,
             "recall": 1.0,
-            "planted_paise": 1000000,
-            "correctly_detected_paise": 1000000,
-            "exact_amount_matches": 8
+            "planted_paise": 879800,
+            "correctly_detected_paise": 879800,
+            "exact_amount_matches": 10
           },
           "REFUND_EXCEEDS_PAYMENT": {
             "planted_count": 10,

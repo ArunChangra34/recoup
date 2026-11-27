@@ -385,12 +385,14 @@ def generate_dataset(seed: int = 42, clean: bool = False, noise: float = 0.0, ou
             drift = 100000 # Underbilled by ₹1,000
             inv_id = f"inv_{len(invoices)+1:06d}"
             inv_issued = datetime.fromisoformat(s["created_at"]) + timedelta(days=15)
+            billed_amt = max(10000, expected_amt - drift)
+            actual_drift = expected_amt - billed_amt
             invoices.append({
                 "invoice_id": inv_id,
                 "subscription_id": s["subscription_id"],
                 "customer_id": s["customer_id"],
-                "amount_paise": max(10000, expected_amt - drift),
-                "amount_paid_paise": max(10000, expected_amt - drift),
+                "amount_paise": billed_amt,
+                "amount_paid_paise": billed_amt,
                 "status": "paid",
                 "issued_at": inv_issued.isoformat(),
                 "paid_at": (inv_issued + timedelta(minutes=2)).isoformat()
@@ -398,7 +400,7 @@ def generate_dataset(seed: int = 42, clean: bool = False, noise: float = 0.0, ou
             recorder.record_leak("PLAN_PRICE_DRIFT", {
                 "invoice_id": inv_id,
                 "subscription_id": s["subscription_id"]
-            }, drift, "Subscription billed less than plan rate")
+            }, actual_drift, "Subscription billed less than plan rate")
 
         # Leak 8: BILLING_AFTER_CANCELLATION (10 leaks)
         for idx in range(20, 30):

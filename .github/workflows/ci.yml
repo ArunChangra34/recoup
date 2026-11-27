@@ -1,0 +1,165 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python (Tests & Eval Gate)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run pytest unit tests
+        run: pytest tests/ -q
+
+      - name: Run evaluation (all 3 seeds)
+        run: make eval
+
+      - name: Check evaluation quality gate
+        run: python scripts/check_eval_gate.py
+
+      - name: Upload evaluation results
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: eval/results.json
+
+      - name: Write Python step summary
+        if: always()
+        run: |
+          python -c "
+          import json, os
+          summary_file = os.environ.get('GITHUB_STEP_SUMMARY')
+          if not summary_file or not os.path.exists('eval/results.json'):
+              exit(0)
+          with open('eval/results.json') as f:
+              d = json.load(f)
+          s = d.get('summary', {})
+          p = s.get('precision', {}).get('mean', 0.0)
+          r = s.get('recall', {}).get('mean', 0.0)
+          rr = s.get('rupee_recall', {}).get('mean', 0.0)
+          aa = s.get('amount_accuracy', {}).get('mean', 0.0)
+          fp = s.get('clean_fp_per_100k', {}).get('mean', 0.0)
+          nr = d.get('noisy_run', {}).get('recall', 0.0)
+          md = [
+              '### Recoup Evaluation Quality Gate Metrics',
+              '| Metric | Value | Gate Threshold | Status |',
+              '| :--- | :--- | :--- | :--- |',
+              f'| Precision | {p*100:.2f}% | >= 95.00% | {\"PASS\" if p>=0.95 else \"FAIL\"} |',
+              f'| Recall | {r*100:.2f}% | >= 95.00% | {\"PASS\" if r>=0.95 else \"FAIL\"} |',
+              f'| Rupee Recall | {rr*100:.2f}% | >= 95.00% | {\"PASS\" if rr>=0.95 else \"FAIL\"} |',
+              f'| Amount Accuracy | {aa*100:.2f}% | >= 95.00% | {\"PASS\" if aa>=0.95 else \"FAIL\"} |',
+              f'| Clean FP / 100k Rows | {fp:.2f} | <= 50.00 | {\"PASS\" if fp<=50 else \"FAIL\"} |',
+              f'| Noisy Recall (30% Noise) | {nr*100:.2f}% | >= 85.00% | {\"PASS\" if nr>=0.85 else \"FAIL\"} |',
+          ]
+          with open(summary_file, 'a') as sf:
+              sf.write('\n'.join(md) + '\n\n')
+          "
+
+  ui:
+    name: UI (Lint & Build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ui
+        run: npm ci
+
+      - name: Lint UI
+        working-directory: ui
+        run: npm run lint
+
+      - name: Build UI
+        working-directory: ui
+        run: npm run build
+
+      - name: Upload UI dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-dist
+          path: ui/dist
+
+  e2e:
+    name: E2E & API Tests (Playwright)
+    needs: [python, ui]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: e2e/package-lock.json
+
+      - name: Download UI dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ui-dist
+          path: ui/dist
+
+      - name: Install e2e dependencies
+        working-directory: e2e
+        run: npm ci
+
+      - name: Install Playwright browsers with system dependencies
+        working-directory: e2e
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright test suite (desktop and mobile)
+        working-directory: e2e
+        run: npx playwright test
+
+      - name: Upload Playwright artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            e2e/playwright-report
+            e2e/test-results
+
+      - name: Write E2E step summary
+        if: always()
+        run: |
+          echo "### End-to-End and API Test Results" >> $GITHUB_STEP_SUMMARY
+          echo "Playwright suite completed across desktop and mobile browsers." >> $GITHUB_STEP_SUMMARY

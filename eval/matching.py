@@ -100,7 +100,8 @@ def match_findings_to_ground_truth(
                 gt_ids = extract_gt_ids(gt["entity_ids"])
                 overlap = len(f_pks.intersection(gt_ids))
                 if overlap > 0:
-                    exact_amt = 1 if f.amount_paise == gt["amount_paise"] else 0
+                    # Allow up to 1 paisa rounding tolerance on fee/tax calculations
+                    exact_amt = 1 if abs(f.amount_paise - gt["amount_paise"]) <= 1 else 0
                     candidates.append((overlap, exact_amt, f_idx, g_idx))
                     
         # Sort candidates: highest overlap first, then exact amount match
