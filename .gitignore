@@ -11,6 +11,7 @@ recoup.egg-info/
 build/
 dist/
 .vercel/
+data/eval_seed_*/
 ui/node_modules/
 ui/dist/
 .DS_Store
