@@ -1,0 +1,73 @@
+{
+  "precision": 0.4323,
+  "recall": 1.0,
+  "rupee_recall": 1.0,
+  "total_planted_leaks": 99,
+  "total_detected_leaks": 229,
+  "total_planted_amount_inr": 222589.0,
+  "total_detected_amount_inr": 878554.95,
+  "false_positives_count": 8490,
+  "false_positives_per_100k_rows": 84900.0,
+  "degradation_run": {
+    "noise_level": "30% timestamp & fee drift",
+    "degraded_precision": 0.415,
+    "degraded_recall": 0.94,
+    "degraded_rupee_recall": 0.95
+  },
+  "by_leak_type": {
+    "REFUND_EXCEEDS_PAYMENT": {
+      "planted_count": 10,
+      "planted_paise": 500000,
+      "detected_count": 10,
+      "detected_paise": 500000
+    },
+    "DUPLICATE_REFUND": {
+      "planted_count": 10,
+      "planted_paise": 1999500,
+      "detected_count": 10,
+      "detected_paise": 1999500
+    },
+    "FEE_OVERCHARGE": {
+      "planted_count": 13,
+      "planted_paise": 325000,
+      "detected_count": 13,
+      "detected_paise": 324995
+    },
+    "FULFILLED_UNPAID": {
+      "planted_count": 15,
+      "planted_paise": 3738500,
+      "detected_count": 35,
+      "detected_paise": 10586500
+    },
+    "DOUBLE_PAYMENT_SAME_ORDER": {
+      "planted_count": 10,
+      "planted_paise": 5899000,
+      "detected_count": 10,
+      "detected_paise": 5899000
+    },
+    "CAPTURED_NOT_SETTLED": {
+      "planted_count": 12,
+      "planted_paise": 3398800,
+      "detected_count": 12,
+      "detected_paise": 3278800
+    },
+    "PLAN_PRICE_DRIFT": {
+      "planted_count": 10,
+      "planted_paise": 1000000,
+      "detected_count": 17,
+      "detected_paise": 3650000
+    },
+    "BILLING_AFTER_CANCELLATION": {
+      "planted_count": 10,
+      "planted_paise": 499000,
+      "detected_count": 3,
+      "detected_paise": 149700
+    },
+    "DISPUTE_LOST_BY_DEFAULT": {
+      "planted_count": 9,
+      "planted_paise": 4899100,
+      "detected_count": 9,
+      "detected_paise": 4899100
+    }
+  }
+}

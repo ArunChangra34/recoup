@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.9, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/arxn/Desktop/recoup
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 6 items
+
+tests/test_detectors.py ..                                               [ 33%]
+tests/test_guards.py ..                                                  [ 66%]
+tests/test_import_boundary.py ..                                         [100%]
+
+============================== 6 passed in 0.49s ===============================

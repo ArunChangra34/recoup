@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.cache/
+recoup.egg-info/
+build/
+dist/
+.vercel/
+ui/node_modules/
+ui/dist/
+.DS_Store

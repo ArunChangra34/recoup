@@ -1,0 +1,12 @@
+
+============================================================
+ RECOUP EVALUATION HARNESS BENCHMARK RESULTS
+============================================================
+ Precision:                      43.23%
+ Recall:                         100.00%
+ Rupee Recall:                   100.00%
+ Planted Recoverable Revenue:    ₹222,589.00
+ Detected Recoverable Revenue:   ₹878,554.95
+ False Positives / 100k Rows:    84900.0
+============================================================
+

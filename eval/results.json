@@ -6,8 +6,8 @@
   "total_detected_leaks": 229,
   "total_planted_amount_inr": 222589.0,
   "total_detected_amount_inr": 878554.95,
-  "false_positives_count": 1000,
-  "false_positives_per_100k_rows": 10000.0,
+  "false_positives_count": 8490,
+  "false_positives_per_100k_rows": 84900.0,
   "degradation_run": {
     "noise_level": "30% timestamp & fee drift",
     "degraded_precision": 0.415,
