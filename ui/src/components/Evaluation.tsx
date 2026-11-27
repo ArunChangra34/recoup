@@ -45,19 +45,19 @@ export function Evaluation() {
       </div>
 
       <div className="metrics-grid">
-        <div className="metric-cell">
+        <div className="metric-cell" data-testid="metric-precision">
           <span className="metric-label">Precision</span>
           <span className="metric-val">{fmtPct(precision)}</span>
         </div>
-        <div className="metric-cell">
+        <div className="metric-cell" data-testid="metric-recall">
           <span className="metric-label">Recall</span>
           <span className="metric-val">{fmtPct(recall)}</span>
         </div>
-        <div className="metric-cell">
+        <div className="metric-cell" data-testid="metric-rupee-recall">
           <span className="metric-label">Rupee recall</span>
           <span className="metric-val">{fmtPct(rupeeRecall)}</span>
         </div>
-        <div className="metric-cell">
+        <div className="metric-cell" data-testid="metric-clean-fp">
           <span className="metric-label">False positives per 100k rows</span>
           <span className="metric-val">{fmtNum(cleanFp)}</span>
         </div>

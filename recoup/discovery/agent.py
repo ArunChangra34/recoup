@@ -8,11 +8,12 @@ import logging
 import os
 import re
 from pathlib import Path
-from typing import List, Dict, Any, Optional, Set
+from typing import List, Dict, Any, Optional
 from recoup.db import DBManager, GuardedSQLError
 from recoup.schemas import Finding, EvidenceRow
 from recoup.discovery.profiler import profile_database
-from recoup.discovery.prompts import SYSTEM_PROMPT, build_hypothesis_prompt
+from recoup.discovery.prompts import build_hypothesis_prompt
+from recoup.discovery.llm_client import LLMClient, DEFAULT_GROQ_MODEL
 from recoup.ranking import jaccard_similarity
 
 logger = logging.getLogger(__name__)
@@ -43,22 +44,25 @@ def get_cache_dir() -> Path:
         test_file.touch()
         test_file.unlink()
         return p
-    except Exception:
+    except Exception as e:
+        logger.debug(f"Cache dir {p} not writable ({e}); using /tmp fallback")
         fallback = Path("/tmp/recoup_agent_cache")
         fallback.mkdir(parents=True, exist_ok=True)
         return fallback
 
-def compute_prompt_hash(prompt: str) -> str:
-    return hashlib.sha256(prompt.strip().encode("utf-8")).hexdigest()
+def compute_cache_key(model: str, prompt: str) -> str:
+    """Computes cache key based on sha256(model + prompt)."""
+    return hashlib.sha256((model.strip() + prompt.strip()).encode("utf-8")).hexdigest()
 
 class DiscoveryAgent:
     def __init__(self, db: DBManager, client: Any = None):
         self.db = db
         self.client = client
-        self.api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
-        self.model_name = os.getenv("ANTHROPIC_MODEL", "claude-3-7-sonnet-20250219")
+        self.api_key = os.getenv("GROQ_API_KEY", "").strip()
+        self.model_name = os.getenv("GROQ_MODEL", DEFAULT_GROQ_MODEL).strip()
         self.status = "unavailable"
         self.rejected_hypotheses: List[Dict[str, Any]] = []
+        self.errors: List[str] = []
         self.cache_dir = get_cache_dir()
 
     def _get_table_count(self, table_name: str) -> int:
@@ -76,17 +80,31 @@ class DiscoveryAgent:
         except Exception:
             return False
 
-    def _parse_llm_json(self, raw_text: str) -> List[Dict[str, Any]]:
-        text = raw_text.strip()
-        if "```" in text:
-            # Extract content from code block
-            match = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", text)
-            if match:
-                text = match.group(1).strip()
-        data = json.loads(text)
-        if not isinstance(data, list):
-            raise ValueError("Expected top-level JSON array of hypotheses.")
-        return data
+    def _parse_llm_json(self, raw_data: Any) -> List[Dict[str, Any]]:
+        """Parses LLM response which may be a dict, string, or list."""
+        if isinstance(raw_data, str):
+            text = raw_data.strip()
+            if "```" in text:
+                match = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", text)
+                if match:
+                    text = match.group(1).strip()
+            data = json.loads(text)
+        elif isinstance(raw_data, (dict, list)):
+            data = raw_data
+        else:
+            raise ValueError(f"Unexpected response type: {type(raw_data)}")
+
+        if isinstance(data, dict):
+            if "hypotheses" in data and isinstance(data["hypotheses"], list):
+                return data["hypotheses"]
+            # If dict itself has hypothesis keys
+            if "sql" in data:
+                return [data]
+            raise ValueError("Expected JSON object with 'hypotheses' array.")
+        elif isinstance(data, list):
+            return data
+        else:
+            raise ValueError("Expected JSON array or object of hypotheses.")
 
     def run_discovery_loop(
         self,
@@ -97,6 +115,7 @@ class DiscoveryAgent:
         detector_findings = detector_findings or []
         accepted_findings: List[Finding] = []
         self.rejected_hypotheses = []
+        self.errors = []
 
         # Gather existing detector evidence IDs for collision detection
         detector_evidence_keys = {
@@ -109,73 +128,85 @@ class DiscoveryAgent:
 
         for round_num in range(1, max_rounds + 1):
             prompt = build_hypothesis_prompt(db_profile, self.rejected_hypotheses)
-            prompt_hash = compute_prompt_hash(prompt)
-            cache_file = self.cache_dir / f"{prompt_hash}.json"
+            cache_key = compute_cache_key(self.model_name, prompt)
+            cache_file = self.cache_dir / f"{cache_key}.json"
 
-            response_text = None
+            # Check legacy cache key fallback if model+prompt cache doesn't exist
+            if not cache_file.exists():
+                legacy_key = hashlib.sha256(prompt.strip().encode("utf-8")).hexdigest()
+                legacy_file = self.cache_dir / f"{legacy_key}.json"
+                if legacy_file.exists():
+                    cache_file = legacy_file
+
+            response_data = None
 
             is_live_requested = os.getenv("AGENT_LIVE", "0").strip().lower() in ("1", "true", "yes")
-            should_call_live = (self.client is not None) or (is_live_requested and bool(self.api_key and self.api_key != "your_anthropic_api_key_here"))
+            should_call_live = (self.client is not None) or (
+                is_live_requested and bool(self.api_key and self.api_key != "your_groq_api_key_here")
+            )
 
-            # 1. Check for live client or active API key when live mode is requested
+            # 1. Live execution
             if should_call_live:
                 try:
                     if self.client is None:
-                        import anthropic
-                        self.client = anthropic.Anthropic(api_key=self.api_key)
+                        self.client = LLMClient(api_key=self.api_key, model=self.model_name)
 
-                    resp = self.client.messages.create(
-                        model=self.model_name,
-                        max_tokens=2000,
-                        temperature=0.0,
-                        system=SYSTEM_PROMPT,
-                        messages=[{"role": "user", "content": prompt}]
-                    )
-                    response_text = resp.content[0].text
+                    response_data = self.client.complete_json(prompt)
                     self.status = "live"
-                    # Cache response
+
+                    # Save to cache
                     try:
-                        with open(cache_file, "w") as f:
+                        with open(self.cache_dir / f"{cache_key}.json", "w") as f:
                             json.dump({
                                 "model": self.model_name,
-                                "prompt_hash": prompt_hash,
+                                "cache_key": cache_key,
                                 "prompt": prompt,
-                                "response_text": response_text
+                                "response": response_data
                             }, f, indent=2)
-                    except Exception:
-                        pass
+                    except Exception as e:
+                        logger.warning(f"Could not persist agent cache to {cache_file}: {e}")
+
                 except Exception as e:
-                    logger.error(f"Error calling Anthropic API in round {round_num}: {e}")
+                    err_msg = f"Groq API error in round {round_num}: {e}"
+                    logger.error(err_msg)
+                    self.errors.append(err_msg)
+
                     # If live call failed, check if cached fallback exists
                     if cache_file.exists():
-                        with open(cache_file, "r") as f:
-                            response_text = json.load(f).get("response_text")
+                        try:
+                            with open(cache_file, "r") as f:
+                                cached_json = json.load(f)
+                            response_data = cached_json.get("response") or cached_json.get("response_text")
                             self.status = "replayed"
+                        except Exception as e_cache:
+                            logger.error(f"Error reading cache fallback: {e_cache}")
+                            self.status = "unavailable"
+                            break
                     else:
                         self.status = "unavailable"
                         break
+
+            # 2. Replay from cache
             elif cache_file.exists():
-                # Replay from committed cache
                 try:
                     with open(cache_file, "r") as f:
-                        cached_data = json.load(f)
-                    response_text = cached_data.get("response_text")
+                        cached_json = json.load(f)
+                    response_data = cached_json.get("response") or cached_json.get("response_text")
                     self.status = "replayed"
                 except Exception as e:
                     logger.error(f"Error reading cache file {cache_file}: {e}")
                     self.status = "unavailable"
                     break
             else:
-                # No key and no cache
                 self.status = "unavailable"
                 break
 
-            if not response_text:
+            if response_data is None:
                 break
 
-            # 2. Parse JSON defensively
+            # 3. Parse JSON defensively
             try:
-                hypotheses = self._parse_llm_json(response_text)
+                hypotheses = self._parse_llm_json(response_data)
             except Exception as e:
                 self.rejected_hypotheses.append({
                     "title": f"Malformed LLM Response (Round {round_num})",
@@ -184,7 +215,7 @@ class DiscoveryAgent:
                 })
                 continue
 
-            # 3. Verify each hypothesis through SQL execution & validation
+            # 4. Verify each hypothesis through SQL execution & validation
             for hyp in hypotheses:
                 title = hyp.get("title", f"Hypothesis_{round_num}")
                 rationale = hyp.get("rationale", "")
@@ -196,7 +227,7 @@ class DiscoveryAgent:
                     })
                     continue
 
-                # Step 3a: SQL Guard execution
+                # Step 4a: SQL Guard execution
                 try:
                     cols, rows = self.db.execute_read_only(sql, max_rows=500, timeout_sec=5.0)
                 except GuardedSQLError as e:
@@ -210,7 +241,7 @@ class DiscoveryAgent:
                     })
                     continue
 
-                # Step 3b: Validate returned column names
+                # Step 4b: Validate returned column names
                 col_map = {c.lower(): idx for idx, c in enumerate(cols)}
                 if not ({"entity_id", "table_name", "amount_paise"} <= set(col_map.keys())):
                     self.rejected_hypotheses.append({
@@ -220,7 +251,7 @@ class DiscoveryAgent:
                     })
                     continue
 
-                # Step 3c: Validate row count and plausibility
+                # Step 4c: Validate row count and plausibility
                 if len(rows) == 0:
                     self.rejected_hypotheses.append({
                         "title": title, "reason": "Query returned 0 evidence rows", "sql": sql
@@ -237,7 +268,7 @@ class DiscoveryAgent:
                     })
                     continue
 
-                # Step 3d: Validate amounts are integer paise > 0
+                # Step 4d: Validate amounts are integer paise > 0
                 valid_amounts = True
                 total_paise = 0
                 for r in rows:
@@ -253,11 +284,11 @@ class DiscoveryAgent:
                     })
                     continue
 
-                # Step 3e: Verify entity_ids actually exist in the named table
+                # Step 4e: Verify entity_ids actually exist in the named table
                 pk_col = PRIMARY_KEYS.get(table_name, "id")
                 entities_exist = True
                 missing_id = None
-                for r in rows[:10]: # Check sample of entity IDs
+                for r in rows[:10]:
                     ent_id = r[col_map["entity_id"]]
                     if not self._verify_entity_exists(table_name, pk_col, ent_id):
                         entities_exist = False
@@ -272,7 +303,7 @@ class DiscoveryAgent:
                     })
                     continue
 
-                # Step 3f: Check Jaccard overlap with detector findings
+                # Step 4f: Check Jaccard overlap with detector findings
                 hyp_evidence_keys = {
                     f"{table_name}:{pk_col}:{r[col_map['entity_id']]}"
                     for r in rows

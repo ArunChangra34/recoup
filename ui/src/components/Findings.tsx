@@ -90,7 +90,7 @@ export function Findings() {
     <>
       <div className="findings-hero">
         <span className="hero-label">Recoverable revenue</span>
-        <span className="hero-value">
+        <span className="hero-value" data-testid="hero-revenue">
           {summary ? formatINR(summary.total_recoverable_inr) : '₹0.00'}
         </span>
         <span className="hero-caption">

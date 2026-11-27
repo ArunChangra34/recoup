@@ -30,7 +30,7 @@ Repo: `https://github.com/ArunChangra34/recoup`  ·  Goal: make the project hone
 
 ````text
 You are working on "Recoup", an AI revenue recovery system for payment ledgers (Razorpay hackathon, Track 3).
-Stack: Python 3.12, FastAPI, DuckDB, Pydantic, Anthropic SDK; React + Vite + TypeScript UI in /ui; synthetic data generator in /synth; 12 SQL detectors in /recoup/detectors; evaluation in /eval; tests in /tests.
+Stack: Python 3.12, FastAPI, DuckDB, Pydantic, Groq SDK; React + Vite + TypeScript UI in /ui; synthetic data generator in /synth; 12 SQL detectors in /recoup/detectors; evaluation in /eval; tests in /tests.
 
 Core principle that must never be broken:
 "The LLM proposes hypotheses; SQL produces the evidence." No monetary figure may come from a language model. Every rupee figure is the return value of an executed SQL query, and every finding carries that query and the primary keys of its evidence rows. All money is integer paise internally and formatted to INR only at the display layer.
@@ -71,7 +71,7 @@ Phase 1 (continued): repository hygiene.
 1. Add a proper root `.gitignore` covering: __pycache__/, *.pyc, .venv/, venv/, .env, .env.*, !.env.example, .pytest_cache/, .cache/, recoup.egg-info/, build/, dist/, .vercel/, ui/node_modules/, ui/dist/, .DS_Store.
 2. Remove already-committed junk from git tracking (`git rm -r --cached` for every tracked __pycache__ directory and .pyc file). Do not delete real source files.
 3. Align Python version: set `requires-python = ">=3.12"` in pyproject.toml and add a `.python-version` file containing `3.12`.
-4. Create `requirements.txt` at the repo root containing ONLY runtime dependencies (fastapi, uvicorn, duckdb, pydantic, anthropic, requests, python-dotenv) with sensible minimum versions. pytest and httpx stay in the dev extras only. Vercel will install from this file.
+4. Create `requirements.txt` at the repo root containing ONLY runtime dependencies (fastapi, uvicorn, duckdb, pydantic, groq, requests, python-dotenv) with sensible minimum versions. pytest and httpx stay in the dev extras only. Vercel will install from this file.
 5. Remove the unused `ui` dependency `lucide-react` later in Phase 8, not now.
 
 Verify: `git status` is clean after commit; `git ls-files | grep -E "__pycache__|\.pyc"` prints nothing; `pytest tests/` still behaves exactly as in the baseline.
@@ -212,12 +212,12 @@ Build a real loop (max 3 rounds):
    - the evidence overlaps detector findings by less than the Jaccard threshold
    Accepted hypotheses become Finding objects with source="discovery", the real SQL, evidence rows, and confidence computed from verification outcomes, not copied from the model.
    Rejected hypotheses are stored with the SPECIFIC reason (guard error, zero rows, nonexistent ids, duplicate of detector X, implausibly broad). Feed rejections back into the next round's prompt.
-5. Model name from env `ANTHROPIC_MODEL` (no stale hardcoded default; document in .env.example and tell me to check the current model names in Anthropic's docs). API key from `ANTHROPIC_API_KEY`.
+5. Model name from env `GROQ_MODEL` (no stale hardcoded default; document in .env.example and tell me to check the current model names in Groq's docs). API key from `GROQ_API_KEY`.
 6. RECORD AND REPLAY instead of a fake mock: cache each model response to `data/agent_cache/<sha256-of-prompt>.json`. This directory is COMMITTED. With no API key, the agent replays recorded responses through the same verification pipeline so the demo is deterministic and still real (SQL is really executed). If there is no key AND no cache entry, return an empty list and set status "unavailable". Never invent findings.
 7. Expose `agent.status` as one of "live", "replayed", "unavailable" and surface it through the API and the UI.
 8. Never swallow exceptions silently: log them and record them as rejected-hypothesis reasons or as agent errors.
 
-Tests (tests/test_agent.py) with a fake Anthropic client: a valid hypothesis is accepted; malformed JSON is handled; a hypothesis containing DROP TABLE is rejected by the guard; a hypothesis returning zero rows is rejected with that reason; a hypothesis with nonexistent entity ids is rejected; a duplicate of a detector is rejected; replay works with no key.
+Tests (tests/test_agent.py) with a fake Groq client: a valid hypothesis is accepted; malformed JSON is handled; a hypothesis containing DROP TABLE is rejected by the guard; a hypothesis returning zero rows is rejected with that reason; a hypothesis with nonexistent entity ids is rejected; a duplicate of a detector is rejected; replay works with no key.
 
 Then tell me the exact one-time command I should run locally WITH my API key to record the cache (for example `python -m recoup.discovery.record`), implement that command, and add it to the Makefile as `make record-agent`. Do not run it with a key yourself.
 
@@ -335,7 +335,7 @@ Default plan (adjust only if the docs say otherwise):
    - function config for `api/index.py`: `includeFiles` must bundle `data/demo/**`, `data/contracts/**`, `data/agent_cache/**` and `eval/results.json`; `excludeFiles` should drop `ui/**`, `tests/**`, `synth/**`, `docs/**`, `data/clean/**`, `data/demo_noisy/**` and node_modules. Make sure excludeFiles does NOT remove anything the API reads at runtime.
    - set `maxDuration` sensibly.
 3. Make the app Vercel-safe: no writes outside /tmp, no background threads or processes, startup work (ingest + detectors + agent replay) must finish within the function's startup budget. Measure cold-start time locally and report it.
-4. Read configuration from environment variables only: ANTHROPIC_API_KEY, ANTHROPIC_MODEL, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, ALLOWED_ORIGINS. Update .env.example with the names (no values). In production the agent must run in replay mode by default (no live model calls per visitor) unless a `AGENT_LIVE=1` variable is set.
+4. Read configuration from environment variables only: GROQ_API_KEY, GROQ_MODEL, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, ALLOWED_ORIGINS. Update .env.example with the names (no values). In production the agent must run in replay mode by default (no live model calls per visitor) unless a `AGENT_LIVE=1` variable is set.
 5. Test locally with `vercel dev` (or `npx vercel dev`): the UI loads at `/`, `/api/health` works, the three tabs load real data, and the recovery action returns a simulated link.
 6. FALLBACK if bundling DuckDB or startup time proves a problem: add `make snapshot`, which runs the full pipeline offline and writes static JSON (summary, groups, findings pages, rejected, eval) to `ui/public/data/`. The UI should then read these JSON files when `/api` is unavailable, and the recovery button should be disabled with the note "Recovery actions need the live API". Only build this fallback if the primary approach fails.
 
@@ -347,7 +347,7 @@ Verify: `vercel build` completes without errors and reports function size well u
 ````text
 Phase 9b: deploy. Use the Vercel CLI.
 1. Run `npx vercel --version`. Run `npx vercel login` and pause so I can complete the login in my browser. Then `npx vercel link` to create/link a project named "recoup".
-2. Pause and tell me exactly which environment variables to add and how: `vercel env add ANTHROPIC_API_KEY production` (and preview), `ANTHROPIC_MODEL`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (TEST-mode keys only), `ALLOWED_ORIGINS`. I will type the secrets myself. Do not read, print or commit any secret.
+2. Pause and tell me exactly which environment variables to add and how: `vercel env add GROQ_API_KEY production` (and preview), `GROQ_MODEL`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (TEST-mode keys only), `ALLOWED_ORIGINS`. I will type the secrets myself. Do not read, print or commit any secret.
 3. Run a preview deploy with `npx vercel` and smoke test the preview URL with curl: /api/health, /api/summary, /api/groups, /api/eval, and the HTML at /. Report status codes and the first few lines of each response.
 4. If everything passes, run `npx vercel --prod`, then repeat the smoke tests on the production URL.
 5. Open the production URL and confirm: RECOUP wordmark in capitals, the Dark mode toggle works and persists across reload, all three tabs load, a recovery action returns a labelled simulated (or test-mode) link, no console errors, and the phone layout (390px) has no horizontal scroll.

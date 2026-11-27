@@ -34,7 +34,7 @@ Recoup is designed with an uncompromising standard of auditability: **the LLM pr
   - Candidate findings sharing >80% Jaccard evidence overlap with known detectors are rejected as duplicates.
 - **Serverless & Replay Mode**:
   - In production and serverless environments, the agent operates in deterministic replay mode by default using cryptographically hashed prompt fixtures in `data/agent_cache/`.
-  - Live model execution requires setting `AGENT_LIVE=1` alongside `ANTHROPIC_API_KEY`.
+  - Live model execution requires setting `AGENT_LIVE=1` alongside `GROQ_API_KEY`.
 
 ---
 

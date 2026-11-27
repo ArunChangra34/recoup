@@ -88,7 +88,7 @@ The Discovery Agent (`recoup/discovery/agent.py`) audits tables for novel leaks 
 - **Strict AST Guards**: Validates single-statement `SELECT` queries using DuckDB AST parsing, blocks all filesystem access, enforces `LIMIT 1000`, and sets strict execution timeouts.
 - **Verification Pipeline**: Rejects hypotheses returning >50% of table rows, verifies entity IDs exist in underlying tables, enforces positive integer paise, and discards Jaccard-redundant findings.
 - **Operational Status**:
-  - `live`: Active Anthropic Claude session (requires `ANTHROPIC_API_KEY` and `AGENT_LIVE=1`).
+  - `live`: Active Groq session (requires `GROQ_API_KEY` and `AGENT_LIVE=1`).
   - `replayed`: Deterministic replay from verified hash fixtures in `data/agent_cache/`.
   - `unavailable`: Graceful fallback showing deterministic detectors when offline.
 
@@ -101,8 +101,8 @@ Recoup deploys as a unified Vercel application:
 - **Serverless API**: Python function running `api/index.py` via FastAPI with cold start ~0.7s.
 - **Vercel Safe**: Fully in-memory DuckDB operation (`:memory:`), zero filesystem writes outside `/tmp`, and deterministic agent cache bundling.
 - **Environment Variables**:
-  - `ANTHROPIC_API_KEY`: Anthropic Claude API Key (optional in replay mode).
-  - `ANTHROPIC_MODEL`: Model name (default `claude-3-7-sonnet-20250219`).
+  - `GROQ_API_KEY`: Groq API Key (optional in replay mode).
+  - `GROQ_MODEL`: Model name (default `llama-3.3-70b-versatile`).
   - `AGENT_LIVE`: Set to `1` for live LLM calls; defaults to `0` (replayed cache).
   - `RAZORPAY_KEY_ID`: Razorpay Test Key ID (simulated fallback when absent).
   - `RAZORPAY_KEY_SECRET`: Razorpay Test Key Secret.

@@ -71,9 +71,10 @@ export const test = base.extend<Fixtures, WorkerFixtures>({
   },
 
   apiData: [
-    async ({ playwright, baseURL }, use) => {
+    async ({ playwright }, use) => {
+      const baseURL = process.env.E2E_BASE_URL || 'http://127.0.0.1:4173'
       const apiContext = await playwright.request.newContext({
-        baseURL: baseURL || 'http://localhost:4173'
+        baseURL
       })
 
       const [sumRes, grpRes, evalRes] = await Promise.all([

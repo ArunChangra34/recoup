@@ -1,7 +1,8 @@
-export function formatINR(val: number): string {
+export function formatINR(amountRupees: number): string {
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency: 'INR',
-    maximumFractionDigits: 0
-  }).format(val)
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amountRupees)
 }

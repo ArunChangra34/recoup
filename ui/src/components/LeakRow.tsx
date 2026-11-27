@@ -101,12 +101,12 @@ export function LeakRow({ group, isOpen, onToggle, currentSource }: LeakRowProps
           
           {primaryFinding ? (
             <>
-              <pre className="sql-box">
+              <pre className="sql-box" data-testid="sql-box">
                 <code>{primaryFinding.sql}</code>
               </pre>
 
               {primaryFinding.evidence && primaryFinding.evidence.length > 0 && (
-                <div className="evidence-line">
+                <div className="evidence-line" data-testid="evidence-line">
                   Evidence: {primaryFinding.evidence[0].table} · {primaryFinding.evidence[0].primary_key} · <code>{primaryFinding.evidence[0].primary_key_value}</code>
                   {evidenceCount > 1 && ` and ${evidenceCount - 1} more rows`}
                 </div>

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const baseURL = process.env.E2E_BASE_URL || 'http://localhost:4173'
+const baseURL = process.env.E2E_BASE_URL || 'http://127.0.0.1:4173'
 
 export default defineConfig({
   testDir: './tests',
@@ -33,14 +33,14 @@ export default defineConfig({
     ? undefined
     : [
         {
-          command: 'cd .. && .venv/bin/uvicorn recoup.api:app --host 0.0.0.0 --port 8000',
-          url: 'http://localhost:8000/api/health',
+          command: 'cd .. && .venv/bin/uvicorn recoup.api:app --host 127.0.0.1 --port 8000',
+          url: 'http://127.0.0.1:8000/api/health',
           reuseExistingServer: !process.env.CI,
           timeout: 45000,
         },
         {
-          command: 'cd ../ui && npm run build && npx vite preview --host 0.0.0.0 --port 4173',
-          url: 'http://localhost:4173',
+          command: 'cd ../ui && npx vite preview --host 127.0.0.1 --port 4173',
+          url: 'http://127.0.0.1:4173',
           reuseExistingServer: !process.env.CI,
           timeout: 45000,
         },
