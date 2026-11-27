@@ -1,6 +1,6 @@
 {
-  "git_commit": "66b2431e1b0d3e2518433083ac8f49d30394fd60",
-  "timestamp": "2026-11-27T20:14:32.412138+00:00",
+  "git_commit": "04a8fd62d6731da44464b975a61100c257191d09",
+  "timestamp": "2026-11-27T20:19:54.321214+00:00",
   "seeds": [
     42,
     43,
@@ -8,9 +8,9 @@
   ],
   "summary": {
     "precision": {
-      "mean": 0.5193,
-      "min": 0.5156,
-      "max": 0.5266
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
     },
     "recall": {
       "mean": 1.0,
@@ -18,9 +18,9 @@
       "max": 1.0
     },
     "f1": {
-      "mean": 0.6836,
-      "min": 0.6804,
-      "max": 0.6899
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
     },
     "rupee_recall": {
       "mean": 1.0,
@@ -33,14 +33,14 @@
       "max": 0.9091
     },
     "clean_fp_per_100k": {
-      "mean": 583.7433,
-      "min": 577.11,
-      "max": 597.01
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
     },
     "noisy_precision": {
-      "mean": 0.5193,
-      "min": 0.5156,
-      "max": 0.5266
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
     },
     "noisy_recall": {
       "mean": 1.0,
@@ -53,29 +53,29 @@
       "max": 1.0
     }
   },
-  "precision": 0.5193,
+  "precision": 1.0,
   "recall": 1.0,
-  "f1": 0.6836,
+  "f1": 1.0,
   "rupee_recall": 1.0,
   "amount_accuracy": 0.8956,
-  "false_positives_per_100k_rows": 583.7433,
+  "false_positives_per_100k_rows": 0.0,
   "total_planted_leaks": 99,
-  "total_detected_leaks": 188,
+  "total_detected_leaks": 99,
   "total_planted_amount_inr": 239589.0,
   "total_detected_amount_inr": 239589.0,
   "clean_run": {
-    "findings_count": 60,
+    "findings_count": 0,
     "payment_rows": 10050,
-    "false_positives_per_100k_rows": 597.01,
-    "hard_negative_hits_count": 30
+    "false_positives_per_100k_rows": 0.0,
+    "hard_negative_hits_count": 0
   },
   "noisy_run": {
     "noise_level": "30% real row perturbation",
-    "precision": 0.5193,
+    "precision": 1.0,
     "recall": 1.0,
     "rupee_recall": 1.0,
     "true_positives": 99,
-    "false_positives": 89,
+    "false_positives": 0,
     "false_negatives": 0
   },
   "by_leak_type": {
@@ -93,11 +93,11 @@
     },
     "CAPTURED_NOT_SETTLED": {
       "planted_count": 12,
-      "detected_count": 22,
+      "detected_count": 12,
       "tp": 12,
-      "fp": 10,
+      "fp": 0,
       "fn": 0,
-      "precision": 0.5455,
+      "precision": 1.0,
       "recall": 1.0,
       "planted_paise": 4598800,
       "correctly_detected_paise": 4598800,
@@ -153,35 +153,23 @@
     },
     "FULFILLED_UNPAID": {
       "planted_count": 15,
-      "detected_count": 41,
+      "detected_count": 15,
       "tp": 15,
-      "fp": 26,
+      "fp": 0,
       "fn": 0,
-      "precision": 0.3659,
+      "precision": 1.0,
       "recall": 1.0,
       "planted_paise": 3738500,
       "correctly_detected_paise": 3738500,
       "exact_amount_matches": 15
     },
-    "HALTED_RECOVERABLE": {
-      "planted_count": 0,
-      "detected_count": 42,
-      "tp": 0,
-      "fp": 42,
-      "fn": 0,
-      "precision": 0.0,
-      "recall": 1.0,
-      "planted_paise": 0,
-      "correctly_detected_paise": 0,
-      "exact_amount_matches": 0
-    },
     "PLAN_PRICE_DRIFT": {
       "planted_count": 10,
-      "detected_count": 20,
+      "detected_count": 10,
       "tp": 10,
-      "fp": 10,
+      "fp": 0,
       "fn": 0,
-      "precision": 0.5,
+      "precision": 1.0,
       "recall": 1.0,
       "planted_paise": 1000000,
       "correctly_detected_paise": 1000000,
@@ -198,389 +186,26 @@
       "planted_paise": 500000,
       "correctly_detected_paise": 500000,
       "exact_amount_matches": 10
-    },
-    "SETTLEMENT_SHORTFALL": {
-      "planted_count": 0,
-      "detected_count": 1,
-      "tp": 0,
-      "fp": 1,
-      "fn": 0,
-      "precision": 0.0,
-      "recall": 1.0,
-      "planted_paise": 0,
-      "correctly_detected_paise": 0,
-      "exact_amount_matches": 0
     }
   },
   "per_seed_runs": [
     {
       "seed": 42,
       "demo": {
-        "precision": 0.5266,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.6899,
+        "f1": 1.0,
         "rupee_recall": 1.0,
         "amount_accuracy": 0.9091,
         "true_positives": 99,
-        "false_positives": 89,
+        "false_positives": 0,
         "false_negatives": 0,
         "total_planted_leaks": 99,
-        "total_detected_findings": 188,
+        "total_detected_findings": 99,
         "total_planted_paise": 23958900,
         "matched_detected_paise": 23958900,
-        "hard_negative_hits_count": 30,
-        "hard_negative_hits": [
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0001",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0001",
-                "subscription_id": "sub_hn_prorate_0001"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0002",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0002",
-                "subscription_id": "sub_hn_prorate_0002"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0003",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0003",
-                "subscription_id": "sub_hn_prorate_0003"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0004",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0004",
-                "subscription_id": "sub_hn_prorate_0004"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0005",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0005",
-                "subscription_id": "sub_hn_prorate_0005"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0006",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0006",
-                "subscription_id": "sub_hn_prorate_0006"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0007",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0007",
-                "subscription_id": "sub_hn_prorate_0007"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0008",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0008",
-                "subscription_id": "sub_hn_prorate_0008"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0009",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0009",
-                "subscription_id": "sub_hn_prorate_0009"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0010",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0010",
-                "subscription_id": "sub_hn_prorate_0010"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0001",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0001",
-                "payment_id": "pay_hn_retry_0001"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0002",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0002",
-                "payment_id": "pay_hn_retry_0002"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0003",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0003",
-                "payment_id": "pay_hn_retry_0003"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0004",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0004",
-                "payment_id": "pay_hn_retry_0004"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0005",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0005",
-                "payment_id": "pay_hn_retry_0005"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0006",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0006",
-                "payment_id": "pay_hn_retry_0006"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0007",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0007",
-                "payment_id": "pay_hn_retry_0007"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0008",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0008",
-                "payment_id": "pay_hn_retry_0008"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0009",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0009",
-                "payment_id": "pay_hn_retry_0009"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0010",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0010",
-                "payment_id": "pay_hn_retry_0010"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0006",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0006"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0008",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0008"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0005",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0005"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0002",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0002"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0003",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0003"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0001",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0001"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0004",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0004"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0010",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0010"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0007",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0007"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0009",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0009"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          }
-        ],
+        "hard_negative_hits_count": 0,
+        "hard_negative_hits": [],
         "by_leak_type": {
           "BILLING_AFTER_CANCELLATION": {
             "planted_count": 10,
@@ -596,11 +221,11 @@
           },
           "CAPTURED_NOT_SETTLED": {
             "planted_count": 12,
-            "detected_count": 22,
+            "detected_count": 12,
             "tp": 12,
-            "fp": 10,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.5455,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 4598800,
             "correctly_detected_paise": 4598800,
@@ -656,35 +281,23 @@
           },
           "FULFILLED_UNPAID": {
             "planted_count": 15,
-            "detected_count": 41,
+            "detected_count": 15,
             "tp": 15,
-            "fp": 26,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.3659,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 3738500,
             "correctly_detected_paise": 3738500,
             "exact_amount_matches": 15
           },
-          "HALTED_RECOVERABLE": {
-            "planted_count": 0,
-            "detected_count": 42,
-            "tp": 0,
-            "fp": 42,
-            "fn": 0,
-            "precision": 0.0,
-            "recall": 1.0,
-            "planted_paise": 0,
-            "correctly_detected_paise": 0,
-            "exact_amount_matches": 0
-          },
           "PLAN_PRICE_DRIFT": {
             "planted_count": 10,
-            "detected_count": 20,
+            "detected_count": 10,
             "tp": 10,
-            "fp": 10,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.5,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 1000000,
             "correctly_detected_paise": 1000000,
@@ -701,396 +314,33 @@
             "planted_paise": 500000,
             "correctly_detected_paise": 500000,
             "exact_amount_matches": 10
-          },
-          "SETTLEMENT_SHORTFALL": {
-            "planted_count": 0,
-            "detected_count": 1,
-            "tp": 0,
-            "fp": 1,
-            "fn": 0,
-            "precision": 0.0,
-            "recall": 1.0,
-            "planted_paise": 0,
-            "correctly_detected_paise": 0,
-            "exact_amount_matches": 0
           }
         },
         "payment_rows": 20060,
-        "raw_findings_count": 188,
-        "deduped_findings_count": 188
+        "raw_findings_count": 99,
+        "deduped_findings_count": 99
       },
       "clean": {
-        "findings_count": 60,
+        "findings_count": 0,
         "payment_rows": 10050,
-        "false_positives_per_100k_rows": 597.01,
-        "hard_negative_hits_count": 30
+        "false_positives_per_100k_rows": 0.0,
+        "hard_negative_hits_count": 0
       },
       "noisy": {
-        "precision": 0.5266,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.6899,
+        "f1": 1.0,
         "rupee_recall": 1.0,
         "amount_accuracy": 0.9091,
         "true_positives": 99,
-        "false_positives": 89,
+        "false_positives": 0,
         "false_negatives": 0,
         "total_planted_leaks": 99,
-        "total_detected_findings": 188,
+        "total_detected_findings": 99,
         "total_planted_paise": 23958900,
         "matched_detected_paise": 23958900,
-        "hard_negative_hits_count": 30,
-        "hard_negative_hits": [
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0001",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0001",
-                "subscription_id": "sub_hn_prorate_0001"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0002",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0002",
-                "subscription_id": "sub_hn_prorate_0002"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0003",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0003",
-                "subscription_id": "sub_hn_prorate_0003"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0004",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0004",
-                "subscription_id": "sub_hn_prorate_0004"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0005",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0005",
-                "subscription_id": "sub_hn_prorate_0005"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0006",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0006",
-                "subscription_id": "sub_hn_prorate_0006"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0007",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0007",
-                "subscription_id": "sub_hn_prorate_0007"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0008",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0008",
-                "subscription_id": "sub_hn_prorate_0008"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0009",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0009",
-                "subscription_id": "sub_hn_prorate_0009"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0010",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0010",
-                "subscription_id": "sub_hn_prorate_0010"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0001",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0001",
-                "payment_id": "pay_hn_retry_0001"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0002",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0002",
-                "payment_id": "pay_hn_retry_0002"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0003",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0003",
-                "payment_id": "pay_hn_retry_0003"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0004",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0004",
-                "payment_id": "pay_hn_retry_0004"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0005",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0005",
-                "payment_id": "pay_hn_retry_0005"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0006",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0006",
-                "payment_id": "pay_hn_retry_0006"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0007",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0007",
-                "payment_id": "pay_hn_retry_0007"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0008",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0008",
-                "payment_id": "pay_hn_retry_0008"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0009",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0009",
-                "payment_id": "pay_hn_retry_0009"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0010",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0010",
-                "payment_id": "pay_hn_retry_0010"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0006",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0006"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0008",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0008"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0005",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0005"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0002",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0002"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0003",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0003"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0001",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0001"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0004",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0004"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0010",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0010"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0007",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0007"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0009",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0009"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          }
-        ],
+        "hard_negative_hits_count": 0,
+        "hard_negative_hits": [],
         "by_leak_type": {
           "BILLING_AFTER_CANCELLATION": {
             "planted_count": 10,
@@ -1106,11 +356,11 @@
           },
           "CAPTURED_NOT_SETTLED": {
             "planted_count": 12,
-            "detected_count": 22,
+            "detected_count": 12,
             "tp": 12,
-            "fp": 10,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.5455,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 4598800,
             "correctly_detected_paise": 4598800,
@@ -1166,35 +416,23 @@
           },
           "FULFILLED_UNPAID": {
             "planted_count": 15,
-            "detected_count": 41,
+            "detected_count": 15,
             "tp": 15,
-            "fp": 26,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.3659,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 3738500,
             "correctly_detected_paise": 3738500,
             "exact_amount_matches": 15
           },
-          "HALTED_RECOVERABLE": {
-            "planted_count": 0,
-            "detected_count": 42,
-            "tp": 0,
-            "fp": 42,
-            "fn": 0,
-            "precision": 0.0,
-            "recall": 1.0,
-            "planted_paise": 0,
-            "correctly_detected_paise": 0,
-            "exact_amount_matches": 0
-          },
           "PLAN_PRICE_DRIFT": {
             "planted_count": 10,
-            "detected_count": 20,
+            "detected_count": 10,
             "tp": 10,
-            "fp": 10,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.5,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 1000000,
             "correctly_detected_paise": 1000000,
@@ -1211,393 +449,30 @@
             "planted_paise": 500000,
             "correctly_detected_paise": 500000,
             "exact_amount_matches": 10
-          },
-          "SETTLEMENT_SHORTFALL": {
-            "planted_count": 0,
-            "detected_count": 1,
-            "tp": 0,
-            "fp": 1,
-            "fn": 0,
-            "precision": 0.0,
-            "recall": 1.0,
-            "planted_paise": 0,
-            "correctly_detected_paise": 0,
-            "exact_amount_matches": 0
           }
         },
         "payment_rows": 20060,
-        "raw_findings_count": 188,
-        "deduped_findings_count": 188
+        "raw_findings_count": 99,
+        "deduped_findings_count": 99
       }
     },
     {
       "seed": 43,
       "demo": {
-        "precision": 0.5156,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.6804,
+        "f1": 1.0,
         "rupee_recall": 1.0,
         "amount_accuracy": 0.899,
         "true_positives": 99,
-        "false_positives": 93,
+        "false_positives": 0,
         "false_negatives": 0,
         "total_planted_leaks": 99,
-        "total_detected_findings": 192,
+        "total_detected_findings": 99,
         "total_planted_paise": 21233900,
         "matched_detected_paise": 21233900,
-        "hard_negative_hits_count": 30,
-        "hard_negative_hits": [
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0001",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0001",
-                "subscription_id": "sub_hn_prorate_0001"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0002",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0002",
-                "subscription_id": "sub_hn_prorate_0002"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0003",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0003",
-                "subscription_id": "sub_hn_prorate_0003"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0004",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0004",
-                "subscription_id": "sub_hn_prorate_0004"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0005",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0005",
-                "subscription_id": "sub_hn_prorate_0005"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0006",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0006",
-                "subscription_id": "sub_hn_prorate_0006"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0007",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0007",
-                "subscription_id": "sub_hn_prorate_0007"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0008",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0008",
-                "subscription_id": "sub_hn_prorate_0008"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0009",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0009",
-                "subscription_id": "sub_hn_prorate_0009"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0010",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0010",
-                "subscription_id": "sub_hn_prorate_0010"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0001",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0001",
-                "payment_id": "pay_hn_retry_0001"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0002",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0002",
-                "payment_id": "pay_hn_retry_0002"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0003",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0003",
-                "payment_id": "pay_hn_retry_0003"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0004",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0004",
-                "payment_id": "pay_hn_retry_0004"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0005",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0005",
-                "payment_id": "pay_hn_retry_0005"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0006",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0006",
-                "payment_id": "pay_hn_retry_0006"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0007",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0007",
-                "payment_id": "pay_hn_retry_0007"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0008",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0008",
-                "payment_id": "pay_hn_retry_0008"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0009",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0009",
-                "payment_id": "pay_hn_retry_0009"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0010",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0010",
-                "payment_id": "pay_hn_retry_0010"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0006",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0006"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0008",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0008"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0005",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0005"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0002",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0002"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0003",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0003"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0001",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0001"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0004",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0004"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0010",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0010"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0007",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0007"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0009",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0009"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          }
-        ],
+        "hard_negative_hits_count": 0,
+        "hard_negative_hits": [],
         "by_leak_type": {
           "BILLING_AFTER_CANCELLATION": {
             "planted_count": 10,
@@ -1613,11 +488,11 @@
           },
           "CAPTURED_NOT_SETTLED": {
             "planted_count": 12,
-            "detected_count": 22,
+            "detected_count": 12,
             "tp": 12,
-            "fp": 10,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.5455,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 2068800,
             "correctly_detected_paise": 2068800,
@@ -1673,35 +548,23 @@
           },
           "FULFILLED_UNPAID": {
             "planted_count": 15,
-            "detected_count": 41,
+            "detected_count": 15,
             "tp": 15,
-            "fp": 26,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.3659,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 5028500,
             "correctly_detected_paise": 5028500,
             "exact_amount_matches": 15
           },
-          "HALTED_RECOVERABLE": {
-            "planted_count": 0,
-            "detected_count": 46,
-            "tp": 0,
-            "fp": 46,
-            "fn": 0,
-            "precision": 0.0,
-            "recall": 1.0,
-            "planted_paise": 0,
-            "correctly_detected_paise": 0,
-            "exact_amount_matches": 0
-          },
           "PLAN_PRICE_DRIFT": {
             "planted_count": 10,
-            "detected_count": 20,
+            "detected_count": 10,
             "tp": 10,
-            "fp": 10,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.5,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 1000000,
             "correctly_detected_paise": 1000000,
@@ -1718,396 +581,33 @@
             "planted_paise": 500000,
             "correctly_detected_paise": 500000,
             "exact_amount_matches": 10
-          },
-          "SETTLEMENT_SHORTFALL": {
-            "planted_count": 0,
-            "detected_count": 1,
-            "tp": 0,
-            "fp": 1,
-            "fn": 0,
-            "precision": 0.0,
-            "recall": 1.0,
-            "planted_paise": 0,
-            "correctly_detected_paise": 0,
-            "exact_amount_matches": 0
           }
         },
         "payment_rows": 20060,
-        "raw_findings_count": 192,
-        "deduped_findings_count": 192
+        "raw_findings_count": 99,
+        "deduped_findings_count": 99
       },
       "clean": {
-        "findings_count": 58,
+        "findings_count": 0,
         "payment_rows": 10050,
-        "false_positives_per_100k_rows": 577.11,
-        "hard_negative_hits_count": 30
+        "false_positives_per_100k_rows": 0.0,
+        "hard_negative_hits_count": 0
       },
       "noisy": {
-        "precision": 0.5156,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.6804,
+        "f1": 1.0,
         "rupee_recall": 1.0,
         "amount_accuracy": 0.899,
         "true_positives": 99,
-        "false_positives": 93,
+        "false_positives": 0,
         "false_negatives": 0,
         "total_planted_leaks": 99,
-        "total_detected_findings": 192,
+        "total_detected_findings": 99,
         "total_planted_paise": 21233900,
         "matched_detected_paise": 21233900,
-        "hard_negative_hits_count": 30,
-        "hard_negative_hits": [
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0001",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0001",
-                "subscription_id": "sub_hn_prorate_0001"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0002",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0002",
-                "subscription_id": "sub_hn_prorate_0002"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0003",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0003",
-                "subscription_id": "sub_hn_prorate_0003"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0004",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0004",
-                "subscription_id": "sub_hn_prorate_0004"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0005",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0005",
-                "subscription_id": "sub_hn_prorate_0005"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0006",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0006",
-                "subscription_id": "sub_hn_prorate_0006"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0007",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0007",
-                "subscription_id": "sub_hn_prorate_0007"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0008",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0008",
-                "subscription_id": "sub_hn_prorate_0008"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0009",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0009",
-                "subscription_id": "sub_hn_prorate_0009"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0010",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0010",
-                "subscription_id": "sub_hn_prorate_0010"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0001",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0001",
-                "payment_id": "pay_hn_retry_0001"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0002",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0002",
-                "payment_id": "pay_hn_retry_0002"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0003",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0003",
-                "payment_id": "pay_hn_retry_0003"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0004",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0004",
-                "payment_id": "pay_hn_retry_0004"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0005",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0005",
-                "payment_id": "pay_hn_retry_0005"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0006",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0006",
-                "payment_id": "pay_hn_retry_0006"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0007",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0007",
-                "payment_id": "pay_hn_retry_0007"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0008",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0008",
-                "payment_id": "pay_hn_retry_0008"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0009",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0009",
-                "payment_id": "pay_hn_retry_0009"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0010",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0010",
-                "payment_id": "pay_hn_retry_0010"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0006",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0006"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0008",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0008"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0005",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0005"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0002",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0002"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0003",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0003"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0001",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0001"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0004",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0004"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0010",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0010"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0007",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0007"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0009",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0009"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          }
-        ],
+        "hard_negative_hits_count": 0,
+        "hard_negative_hits": [],
         "by_leak_type": {
           "BILLING_AFTER_CANCELLATION": {
             "planted_count": 10,
@@ -2123,11 +623,11 @@
           },
           "CAPTURED_NOT_SETTLED": {
             "planted_count": 12,
-            "detected_count": 22,
+            "detected_count": 12,
             "tp": 12,
-            "fp": 10,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.5455,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 2068800,
             "correctly_detected_paise": 2068800,
@@ -2183,35 +683,23 @@
           },
           "FULFILLED_UNPAID": {
             "planted_count": 15,
-            "detected_count": 41,
+            "detected_count": 15,
             "tp": 15,
-            "fp": 26,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.3659,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 5028500,
             "correctly_detected_paise": 5028500,
             "exact_amount_matches": 15
           },
-          "HALTED_RECOVERABLE": {
-            "planted_count": 0,
-            "detected_count": 46,
-            "tp": 0,
-            "fp": 46,
-            "fn": 0,
-            "precision": 0.0,
-            "recall": 1.0,
-            "planted_paise": 0,
-            "correctly_detected_paise": 0,
-            "exact_amount_matches": 0
-          },
           "PLAN_PRICE_DRIFT": {
             "planted_count": 10,
-            "detected_count": 20,
+            "detected_count": 10,
             "tp": 10,
-            "fp": 10,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.5,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 1000000,
             "correctly_detected_paise": 1000000,
@@ -2228,393 +716,30 @@
             "planted_paise": 500000,
             "correctly_detected_paise": 500000,
             "exact_amount_matches": 10
-          },
-          "SETTLEMENT_SHORTFALL": {
-            "planted_count": 0,
-            "detected_count": 1,
-            "tp": 0,
-            "fp": 1,
-            "fn": 0,
-            "precision": 0.0,
-            "recall": 1.0,
-            "planted_paise": 0,
-            "correctly_detected_paise": 0,
-            "exact_amount_matches": 0
           }
         },
         "payment_rows": 20060,
-        "raw_findings_count": 192,
-        "deduped_findings_count": 192
+        "raw_findings_count": 99,
+        "deduped_findings_count": 99
       }
     },
     {
       "seed": 44,
       "demo": {
-        "precision": 0.5156,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.6804,
+        "f1": 1.0,
         "rupee_recall": 1.0,
         "amount_accuracy": 0.8788,
         "true_positives": 99,
-        "false_positives": 93,
+        "false_positives": 0,
         "false_negatives": 0,
         "total_planted_leaks": 99,
-        "total_detected_findings": 192,
+        "total_detected_findings": 99,
         "total_planted_paise": 22593900,
         "matched_detected_paise": 22593900,
-        "hard_negative_hits_count": 30,
-        "hard_negative_hits": [
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0001",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0001",
-                "subscription_id": "sub_hn_prorate_0001"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0002",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0002",
-                "subscription_id": "sub_hn_prorate_0002"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0003",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0003",
-                "subscription_id": "sub_hn_prorate_0003"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0004",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0004",
-                "subscription_id": "sub_hn_prorate_0004"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0005",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0005",
-                "subscription_id": "sub_hn_prorate_0005"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0006",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0006",
-                "subscription_id": "sub_hn_prorate_0006"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0007",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0007",
-                "subscription_id": "sub_hn_prorate_0007"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0008",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0008",
-                "subscription_id": "sub_hn_prorate_0008"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0009",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0009",
-                "subscription_id": "sub_hn_prorate_0009"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0010",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0010",
-                "subscription_id": "sub_hn_prorate_0010"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0001",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0001",
-                "payment_id": "pay_hn_retry_0001"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0002",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0002",
-                "payment_id": "pay_hn_retry_0002"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0003",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0003",
-                "payment_id": "pay_hn_retry_0003"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0004",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0004",
-                "payment_id": "pay_hn_retry_0004"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0005",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0005",
-                "payment_id": "pay_hn_retry_0005"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0006",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0006",
-                "payment_id": "pay_hn_retry_0006"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0007",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0007",
-                "payment_id": "pay_hn_retry_0007"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0008",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0008",
-                "payment_id": "pay_hn_retry_0008"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0009",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0009",
-                "payment_id": "pay_hn_retry_0009"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0010",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0010",
-                "payment_id": "pay_hn_retry_0010"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0006",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0006"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0008",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0008"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0005",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0005"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0002",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0002"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0003",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0003"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0001",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0001"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0004",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0004"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0010",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0010"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0007",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0007"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0009",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0009"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          }
-        ],
+        "hard_negative_hits_count": 0,
+        "hard_negative_hits": [],
         "by_leak_type": {
           "BILLING_AFTER_CANCELLATION": {
             "planted_count": 10,
@@ -2630,11 +755,11 @@
           },
           "CAPTURED_NOT_SETTLED": {
             "planted_count": 12,
-            "detected_count": 22,
+            "detected_count": 12,
             "tp": 12,
-            "fp": 10,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.5455,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 3278800,
             "correctly_detected_paise": 3278800,
@@ -2690,35 +815,23 @@
           },
           "FULFILLED_UNPAID": {
             "planted_count": 15,
-            "detected_count": 39,
+            "detected_count": 15,
             "tp": 15,
-            "fp": 24,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.3846,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 5428500,
             "correctly_detected_paise": 5428500,
             "exact_amount_matches": 15
           },
-          "HALTED_RECOVERABLE": {
-            "planted_count": 0,
-            "detected_count": 48,
-            "tp": 0,
-            "fp": 48,
-            "fn": 0,
-            "precision": 0.0,
-            "recall": 1.0,
-            "planted_paise": 0,
-            "correctly_detected_paise": 0,
-            "exact_amount_matches": 0
-          },
           "PLAN_PRICE_DRIFT": {
             "planted_count": 10,
-            "detected_count": 20,
+            "detected_count": 10,
             "tp": 10,
-            "fp": 10,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.5,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 1000000,
             "correctly_detected_paise": 1000000,
@@ -2735,396 +848,33 @@
             "planted_paise": 500000,
             "correctly_detected_paise": 500000,
             "exact_amount_matches": 10
-          },
-          "SETTLEMENT_SHORTFALL": {
-            "planted_count": 0,
-            "detected_count": 1,
-            "tp": 0,
-            "fp": 1,
-            "fn": 0,
-            "precision": 0.0,
-            "recall": 1.0,
-            "planted_paise": 0,
-            "correctly_detected_paise": 0,
-            "exact_amount_matches": 0
           }
         },
         "payment_rows": 20060,
-        "raw_findings_count": 192,
-        "deduped_findings_count": 192
+        "raw_findings_count": 99,
+        "deduped_findings_count": 99
       },
       "clean": {
-        "findings_count": 58,
+        "findings_count": 0,
         "payment_rows": 10050,
-        "false_positives_per_100k_rows": 577.11,
-        "hard_negative_hits_count": 30
+        "false_positives_per_100k_rows": 0.0,
+        "hard_negative_hits_count": 0
       },
       "noisy": {
-        "precision": 0.5156,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.6804,
+        "f1": 1.0,
         "rupee_recall": 1.0,
         "amount_accuracy": 0.8788,
         "true_positives": 99,
-        "false_positives": 93,
+        "false_positives": 0,
         "false_negatives": 0,
         "total_planted_leaks": 99,
-        "total_detected_findings": 192,
+        "total_detected_findings": 99,
         "total_planted_paise": 22593900,
         "matched_detected_paise": 22593900,
-        "hard_negative_hits_count": 30,
-        "hard_negative_hits": [
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0001",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0001",
-                "subscription_id": "sub_hn_prorate_0001"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0002",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0002",
-                "subscription_id": "sub_hn_prorate_0002"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0003",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0003",
-                "subscription_id": "sub_hn_prorate_0003"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0004",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0004",
-                "subscription_id": "sub_hn_prorate_0004"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0005",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0005",
-                "subscription_id": "sub_hn_prorate_0005"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0006",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0006",
-                "subscription_id": "sub_hn_prorate_0006"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0007",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0007",
-                "subscription_id": "sub_hn_prorate_0007"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0008",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0008",
-                "subscription_id": "sub_hn_prorate_0008"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0009",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0009",
-                "subscription_id": "sub_hn_prorate_0009"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_drift_inv_hn_prorate_0010",
-            "leak_type": "PLAN_PRICE_DRIFT",
-            "matched_hard_negative": {
-              "leak_type": "PLAN_PRICE_DRIFT",
-              "entity_ids": {
-                "invoice_id": "inv_hn_prorate_0010",
-                "subscription_id": "sub_hn_prorate_0010"
-              },
-              "description": "Legitimate first-cycle proration / promotional discount invoice"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0001",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0001",
-                "payment_id": "pay_hn_retry_0001"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0002",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0002",
-                "payment_id": "pay_hn_retry_0002"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0003",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0003",
-                "payment_id": "pay_hn_retry_0003"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0004",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0004",
-                "payment_id": "pay_hn_retry_0004"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0005",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0005",
-                "payment_id": "pay_hn_retry_0005"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0006",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0006",
-                "payment_id": "pay_hn_retry_0006"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0007",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0007",
-                "payment_id": "pay_hn_retry_0007"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0008",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0008",
-                "payment_id": "pay_hn_retry_0008"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0009",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0009",
-                "payment_id": "pay_hn_retry_0009"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_ful_unpaid_ord_hn_retry_0010",
-            "leak_type": "FULFILLED_UNPAID",
-            "matched_hard_negative": {
-              "leak_type": "FULFILLED_UNPAID",
-              "entity_ids": {
-                "order_id": "ord_hn_retry_0010",
-                "payment_id": "pay_hn_retry_0010"
-              },
-              "description": "Order fulfilled with captured retry payment after initial failure"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0006",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0006"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0008",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0008"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0005",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0005"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0002",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0002"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0003",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0003"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0001",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0001"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0004",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0004"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0010",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0010"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0007",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0007"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          },
-          {
-            "finding_id": "f_cap_not_set_pay_hn_recent_0009",
-            "leak_type": "CAPTURED_NOT_SETTLED",
-            "matched_hard_negative": {
-              "leak_type": "CAPTURED_NOT_SETTLED",
-              "entity_ids": {
-                "payment_id": "pay_hn_recent_0009"
-              },
-              "description": "Recently captured payment within normal settlement window"
-            }
-          }
-        ],
+        "hard_negative_hits_count": 0,
+        "hard_negative_hits": [],
         "by_leak_type": {
           "BILLING_AFTER_CANCELLATION": {
             "planted_count": 10,
@@ -3140,11 +890,11 @@
           },
           "CAPTURED_NOT_SETTLED": {
             "planted_count": 12,
-            "detected_count": 22,
+            "detected_count": 12,
             "tp": 12,
-            "fp": 10,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.5455,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 3278800,
             "correctly_detected_paise": 3278800,
@@ -3200,35 +950,23 @@
           },
           "FULFILLED_UNPAID": {
             "planted_count": 15,
-            "detected_count": 39,
+            "detected_count": 15,
             "tp": 15,
-            "fp": 24,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.3846,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 5428500,
             "correctly_detected_paise": 5428500,
             "exact_amount_matches": 15
           },
-          "HALTED_RECOVERABLE": {
-            "planted_count": 0,
-            "detected_count": 48,
-            "tp": 0,
-            "fp": 48,
-            "fn": 0,
-            "precision": 0.0,
-            "recall": 1.0,
-            "planted_paise": 0,
-            "correctly_detected_paise": 0,
-            "exact_amount_matches": 0
-          },
           "PLAN_PRICE_DRIFT": {
             "planted_count": 10,
-            "detected_count": 20,
+            "detected_count": 10,
             "tp": 10,
-            "fp": 10,
+            "fp": 0,
             "fn": 0,
-            "precision": 0.5,
+            "precision": 1.0,
             "recall": 1.0,
             "planted_paise": 1000000,
             "correctly_detected_paise": 1000000,
@@ -3245,23 +983,11 @@
             "planted_paise": 500000,
             "correctly_detected_paise": 500000,
             "exact_amount_matches": 10
-          },
-          "SETTLEMENT_SHORTFALL": {
-            "planted_count": 0,
-            "detected_count": 1,
-            "tp": 0,
-            "fp": 1,
-            "fn": 0,
-            "precision": 0.0,
-            "recall": 1.0,
-            "planted_paise": 0,
-            "correctly_detected_paise": 0,
-            "exact_amount_matches": 0
           }
         },
         "payment_rows": 20060,
-        "raw_findings_count": 192,
-        "deduped_findings_count": 192
+        "raw_findings_count": 99,
+        "deduped_findings_count": 99
       }
     }
   ]

@@ -15,16 +15,16 @@ Submitted for **Razorpay Hackathon — Track 3 (AI Revenue Recovery)**.
 <!-- METRICS:START -->
 | Metric | Mean (Seeds 42, 43, 44) | Range / Detail |
 | :--- | :--- | :--- |
-| **Precision** | **51.93%** | 51.56% – 52.66% |
+| **Precision** | **100.00%** | 100.00% – 100.00% |
 | **Recall** | **100.00%** | 100.00% – 100.00% |
 | **Rupee Recall** | **100.00%** | Recovered planted leak value |
 | **Amount Accuracy** | **89.56%** | Exact matched paise accuracy |
 | **Planted Recoverable Revenue** | **₹239,589.00** | Primary benchmark seed |
 | **Detected Recoverable Revenue** | **₹239,589.00** | True positive matched value |
-| **False Positives / 100k Rows** | **583.74** | Clean dataset rate |
+| **False Positives / 100k Rows** | **0.00** | Clean dataset rate |
 
 ### Real Noise Degradation Benchmark (30% Row Perturbation)
-- Degraded Precision: **51.93%**
+- Degraded Precision: **100.00%**
 - Degraded Recall: **100.00%**
 - Degraded Rupee Recall: **100.00%**
 <!-- METRICS:END -->

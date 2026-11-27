@@ -29,6 +29,9 @@ def deduplicate_and_rank_findings(findings: List[Finding], jaccard_threshold: fl
         
         is_duplicate = False
         for existing in result:
+            # Only deduplicate if same leak type or resolving detector vs discovery collision
+            if f.leak_type != existing.leak_type and f.source == existing.source:
+                continue
             existing_keys = {f"{e.table}:{e.primary_key}:{e.primary_key_value}" for e in existing.evidence}
             sim = jaccard_similarity(evidence_keys, existing_keys)
             if sim >= jaccard_threshold:
