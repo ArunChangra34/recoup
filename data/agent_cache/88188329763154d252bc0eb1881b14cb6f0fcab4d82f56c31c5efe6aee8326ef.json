@@ -1,0 +1,34 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "cache_key": "88188329763154d252bc0eb1881b14cb6f0fcab4d82f56c31c5efe6aee8326ef",
+  "prompt": "Analyze the database profile and propose 3 to 5 NEW revenue leakage hypotheses.\n\n### DATABASE STATISTICAL PROFILE\n\n\n### ALREADY COVERED LEAK TYPES (DO NOT PROPOSE DUPLICATES):\n\n- BILLING_AFTER_CANCELLATION\n\n- CAPTURED_NOT_SETTLED\n\n- DISPUTE_LOST_BY_DEFAULT\n\n- DOUBLE_PAYMENT_SAME_ORDER\n\n- DUPLICATE_REFUND\n\n- FEE_OVERCHARGE\n\n- FULFILLED_UNPAID\n\n- HALTED_RECOVERABLE\n\n- PLAN_PRICE_DRIFT\n\n- REFUND_EXCEEDS_PAYMENT\n\n- SETTLEMENT_SHORTFALL\n\n- ZOMBIE_SUBSCRIPTION\n\n### PREVIOUSLY REJECTED HYPOTHESES (DO NOT REPEAT THESE MISTAKES):\n- Title: Stale Authorization Holds Not Captured\n  Reason rejected: SQL Guard rejected query: DuckDB execution error: Catalog Error: Table with name authorizations does not exist!\nDid you mean \"subscriptions\"?\n\nLINE 1: ... * FROM (SELECT a.auth_id,a.amount_paise,a.created_at FROM authorizations a WHERE a.status='authorized' AND a.created_at...\n                                                                      ^^^^^^^^^^^^^^^^\n  SQL: SELECT a.auth_id,a.amount_paise,a.created_at FROM authorizations a WHERE a.status='authorized' AND a.created_at<NOW()-INTERVAL '7 days'\n- Title: Payments Recorded but Not Linked to Invoices\n  Reason rejected: SQL Guard rejected query: DuckDB execution error: Binder Error: Table \"p\" does not have a column named \"invoice_id\"\n\nCandidate bindings: : \"order_id\"\n\nLINE 1: ...,p.amount_paise FROM payments p LEFT JOIN invoices i ON p.invoice_id=i.id WHERE i.id IS NULL AND p.status='succeeded...\n                                                                   ^^^^^^^^^^^^\n  SQL: SELECT p.payment_id,p.amount_paise FROM payments p LEFT JOIN invoices i ON p.invoice_id=i.id WHERE i.id IS NULL AND p.status='succeeded'\n- Title: Currency Conversion Rate Drift\n  Reason rejected: SQL Guard rejected query: DuckDB execution error: Catalog Error: Table with name transactions does not exist!\nDid you mean \"subscriptions\"?\n\nLINE 1: ... t.txn_id,t.amount_original,t.currency,t.amount_base FROM transactions t JOIN currency_rates r ON t.currency=r.currency...\n                                                                     ^^^^^^^^^^^^^^\n  SQL: SELECT t.txn_id,t.amount_original,t.currency,t.amount_base FROM transactions t JOIN currency_rates r ON t.currency=r.currency WHERE t.created_at>r.effective_from AND t.amount_base<t.amount_original*r.rate*0.99\n- Title: Unsettled Partial Refunds Without Revenue Adjustment\n  Reason rejected: SQL Guard rejected query: DuckDB execution error: Binder Error: Table \"r\" does not have a column named \"invoice_id\"\n\nCandidate bindings: : \"refund_id\"\n\nLINE 1: ...,r.amount_paise,i.invoice_id FROM refunds r JOIN invoices i ON r.invoice_id=i.id WHERE r.type='partial' AND NOT EXISTS...\n                                                                          ^^^^^^^^^^^^\n  SQL: SELECT r.refund_id,r.amount_paise,i.invoice_id FROM refunds r JOIN invoices i ON r.invoice_id=i.id WHERE r.type='partial' AND NOT EXISTS (SELECT 1 FROM revenue_adjustments ra WHERE ra.refund_id=r.refund_id)\n\nReturn a valid JSON object with a top-level \"hypotheses\" array matching this exact format:\n{\n  \"hypotheses\": [\n    {\n      \"title\": \"Concise descriptive title of leak hypothesis\",\n      \"rationale\": \"Clear operational explanation of why this is a legitimate revenue leak\",\n      \"sql\": \"SELECT entity_id, table_name, amount_paise FROM ... WHERE ...\"\n    }\n  ]\n}\n",
+  "response": {
+    "hypotheses": [
+      {
+        "title": "Unapplied Promotional Credits",
+        "rationale": "Credits issued to customers are never applied to any invoice, meaning the company forfeits the revenue that should have been offset by the credit",
+        "sql": "SELECT pc.credit_id, pc.amount_paise, pc.issued_at FROM promotional_credits pc LEFT JOIN credit_applications ca ON pc.credit_id=ca.credit_id WHERE ca.credit_id IS NULL AND pc.issued_at < NOW() - INTERVAL '30 days'"
+      },
+      {
+        "title": "Orphaned Chargebacks Not Linked to Original Payments",
+        "rationale": "Chargebacks recorded without a matching original payment cause the system to treat the amount as lost revenue without the ability to reconcile or dispute them",
+        "sql": "SELECT cb.chargeback_id, cb.amount_paise, cb.created_at FROM chargebacks cb LEFT JOIN payments p ON cb.payment_id=p.payment_id WHERE p.payment_id IS NULL"
+      },
+      {
+        "title": "Tax Under\u2011collection Due to Incorrect Tax Rate Mapping",
+        "rationale": "Invoices where the tax amount is lower than the expected rate for the jurisdiction indicate that tax was under\u2011collected, reducing net revenue",
+        "sql": "SELECT i.invoice_id, i.total_amount_paise, i.tax_amount_paise, tr.expected_rate FROM invoices i JOIN tax_rates tr ON i.tax_jurisdiction=tr.jurisdiction WHERE i.tax_amount_paise < i.total_amount_paise * tr.expected_rate / 100"
+      },
+      {
+        "title": "Missing Prorated Charges on Subscription Upgrades",
+        "rationale": "When a subscription is upgraded, the prorated difference is often not billed, resulting in revenue leakage for the upgrade period",
+        "sql": "SELECT su.event_id, su.subscription_id, su.prorated_amount_paise FROM subscription_upgrades su WHERE su.billed_flag = FALSE AND su.prorated_amount_paise > 0"
+      },
+      {
+        "title": "Failed Payment Retries Not Re\u2011attempted",
+        "rationale": "Payments that initially fail and have no subsequent retry attempts leave potential revenue uncollected",
+        "sql": "SELECT p.payment_id, p.amount_paise, p.created_at FROM payments p WHERE p.status='failed' AND NOT EXISTS (SELECT 1 FROM payment_retries pr WHERE pr.payment_id=p.payment_id)"
+      }
+    ]
+  }
+}

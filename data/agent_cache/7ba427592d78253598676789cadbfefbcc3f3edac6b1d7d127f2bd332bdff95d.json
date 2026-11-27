@@ -1,0 +1,29 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "cache_key": "7ba427592d78253598676789cadbfefbcc3f3edac6b1d7d127f2bd332bdff95d",
+  "prompt": "Analyze the database profile and propose 3 to 5 NEW revenue leakage hypotheses.\n\n### DATABASE STATISTICAL PROFILE\n\n\n### ALREADY COVERED LEAK TYPES (DO NOT PROPOSE DUPLICATES):\n\n- BILLING_AFTER_CANCELLATION\n\n- CAPTURED_NOT_SETTLED\n\n- DISPUTE_LOST_BY_DEFAULT\n\n- DOUBLE_PAYMENT_SAME_ORDER\n\n- DUPLICATE_REFUND\n\n- FEE_OVERCHARGE\n\n- FULFILLED_UNPAID\n\n- HALTED_RECOVERABLE\n\n- PLAN_PRICE_DRIFT\n\n- REFUND_EXCEEDS_PAYMENT\n\n- SETTLEMENT_SHORTFALL\n\n- ZOMBIE_SUBSCRIPTION\n\nReturn a valid JSON object with a top-level \"hypotheses\" array matching this exact format:\n{\n  \"hypotheses\": [\n    {\n      \"title\": \"Concise descriptive title of leak hypothesis\",\n      \"rationale\": \"Clear operational explanation of why this is a legitimate revenue leak\",\n      \"sql\": \"SELECT entity_id, table_name, amount_paise FROM ... WHERE ...\"\n    }\n  ]\n}\n",
+  "response": {
+    "hypotheses": [
+      {
+        "title": "Stale Authorization Holds Not Captured",
+        "rationale": "Authorizations older than the capture window remain open, preventing revenue from being realized and causing potential loss when customers complete checkout elsewhere",
+        "sql": "SELECT a.auth_id,a.amount_paise,a.created_at FROM authorizations a WHERE a.status='authorized' AND a.created_at<NOW()-INTERVAL '7 days'"
+      },
+      {
+        "title": "Payments Recorded but Not Linked to Invoices",
+        "rationale": "Payments exist in the ledger but lack a foreign key to an invoice, so revenue is not matched to sales, leading to under\u2011reported earnings",
+        "sql": "SELECT p.payment_id,p.amount_paise FROM payments p LEFT JOIN invoices i ON p.invoice_id=i.id WHERE i.id IS NULL AND p.status='succeeded'"
+      },
+      {
+        "title": "Currency Conversion Rate Drift",
+        "rationale": "Transactions converted using outdated rates cause the recorded amount in base currency to be lower than the actual value, leaking revenue on foreign\u2011currency sales",
+        "sql": "SELECT t.txn_id,t.amount_original,t.currency,t.amount_base FROM transactions t JOIN currency_rates r ON t.currency=r.currency WHERE t.created_at>r.effective_from AND t.amount_base<t.amount_original*r.rate*0.99"
+      },
+      {
+        "title": "Unsettled Partial Refunds Without Revenue Adjustment",
+        "rationale": "Partial refunds are processed but the corresponding revenue reduction is not posted, inflating recognized revenue and masking the leak when refunds are later reconciled",
+        "sql": "SELECT r.refund_id,r.amount_paise,i.invoice_id FROM refunds r JOIN invoices i ON r.invoice_id=i.id WHERE r.type='partial' AND NOT EXISTS (SELECT 1 FROM revenue_adjustments ra WHERE ra.refund_id=r.refund_id)"
+      }
+    ]
+  }
+}

@@ -9,7 +9,7 @@ from typing import Dict, Any, Optional
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 
 class LLMClient:
     """

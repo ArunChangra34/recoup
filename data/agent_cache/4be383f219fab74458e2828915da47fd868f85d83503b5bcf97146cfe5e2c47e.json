@@ -1,0 +1,14 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "cache_key": "4be383f219fab74458e2828915da47fd868f85d83503b5bcf97146cfe5e2c47e",
+  "prompt": "Analyze the database profile and propose 3 to 5 NEW revenue leakage hypotheses.\n\n### DATABASE STATISTICAL PROFILE\n\n\n### ALREADY COVERED LEAK TYPES (DO NOT PROPOSE DUPLICATES):\n\nReturn a valid JSON object with a top-level \"hypotheses\" array matching this exact format:\n{\n  \"hypotheses\": [\n    {\n      \"title\": \"Concise descriptive title of leak hypothesis\",\n      \"rationale\": \"Clear operational explanation of why this is a legitimate revenue leak\",\n      \"sql\": \"SELECT entity_id, table_name, amount_paise FROM ... WHERE ...\"\n    }\n  ]\n}\n",
+  "response": {
+    "hypotheses": [
+      {
+        "title": "Overlapping Leak",
+        "rationale": "Overlaps with detector",
+        "sql": "SELECT 'pay_valid_1' AS entity_id, 'payments' AS table_name, 50000 AS amount_paise FROM payments WHERE payment_id = 'pay_valid_1'"
+      }
+    ]
+  }
+}
