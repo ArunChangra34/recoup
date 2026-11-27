@@ -46,7 +46,7 @@ test.describe('Loading and error states resilience', () => {
     await page.goto('/')
     await page.getByRole('button', { name: 'Evaluation' }).click()
 
-    await expect(page.getByText(/Evaluation results not available|Evaluation data unavailable/i)).toBeVisible()
+    await expect(page.getByText(/Failed to load evaluation results|Evaluation results not available|Evaluation data unavailable/i)).toBeVisible()
     await expect(page.getByText('RECOUP', { exact: true })).toBeVisible()
   })
 

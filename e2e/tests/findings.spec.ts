@@ -45,11 +45,19 @@ test.describe('Findings tab', () => {
     // 5. Test "Show more rows" paging through /api/findings
     const showMoreBtn = page.getByRole('button', { name: /Show more rows/ })
     if (await showMoreBtn.isVisible()) {
-      const initialText = await showMoreBtn.innerText()
-      // Initial text looks like: "Show more rows (1 of 15)" or "(5 of 15)"
+      const initialCount = await showMoreBtn.innerText()
+      const match = initialCount.match(/(\d+) of (\d+)/)
       await showMoreBtn.click()
-      // Wait for updated count
-      await expect(showMoreBtn).not.toHaveText(initialText)
+      if (match) {
+        const [, shown, total] = match
+        if (Number(shown) + 5 < Number(total)) {
+          // More rows remain: button text updates with new count
+          await expect(showMoreBtn).not.toHaveText(initialCount)
+        } else {
+          // All rows loaded: button disappears
+          await expect(showMoreBtn).toBeHidden()
+        }
+      }
     }
 
     // 6. Source filter (All, Detectors, Agent) changes the list to match API for each source

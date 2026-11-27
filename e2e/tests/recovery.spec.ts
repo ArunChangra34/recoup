@@ -25,8 +25,8 @@ test.describe('Recovery action execution', () => {
     expect(interceptedRequestBody).not.toHaveProperty('amount')
     expect(interceptedRequestBody).not.toHaveProperty('amount_paise')
 
-    // In mocked/simulated environment (no live Razorpay keys), UI displays "Simulated"
-    await expect(page.getByText(/Simulated/i)).toBeVisible()
+    // In mocked/simulated environment (no live Razorpay keys), UI displays "Simulated" note
+    await expect(page.getByText('Simulated (no Razorpay keys configured)')).toBeVisible()
 
     // Now test a mocked 500 response from /api/recovery/*
     await page.route('**/api/recovery/*', async (route) => {

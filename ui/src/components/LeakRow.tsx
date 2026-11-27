@@ -101,7 +101,13 @@ export function LeakRow({ group, isOpen, onToggle, currentSource }: LeakRowProps
           
           {primaryFinding ? (
             <>
-              <pre className="sql-box" data-testid="sql-box">
+              <pre
+                className="sql-box"
+                data-testid="sql-box"
+                tabIndex={0}
+                role="region"
+                aria-label="Executed SQL query"
+              >
                 <code>{primaryFinding.sql}</code>
               </pre>
 
