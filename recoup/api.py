@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 
-from fastapi import FastAPI, HTTPException, Depends, Query, status
+from fastapi import FastAPI, HTTPException, Depends, Query, status, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -159,6 +159,15 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
+
+@app.middleware("http")
+async def ensure_api_prefix(request: Request, call_next):
+    # In Vercel serverless rewrites, sometimes /api/(.*) rewrites strip or keep /api
+    # If request path doesn't start with /api and isn't docs/openapi, prepend /api
+    path = request.url.path
+    if not path.startswith("/api") and not path.startswith(("/docs", "/openapi.json")):
+        request.scope["path"] = f"/api{path}"
+    return await call_next(request)
 
 def get_state() -> AppState:
     """Dependency to retrieve precomputed AppState; can be overridden in tests."""

@@ -1,31 +1,32 @@
+PYTHON ?= python3
 .PHONY: setup generate-data test eval demo ui dev clean
 
 setup:
-	pip install -e .
+	$(PYTHON) -m pip install -e .
 
 generate-data:
-	python synth/generate.py --seed 42 --output data/demo
-	python synth/generate.py --seed 42 --clean --output data/clean
-	python synth/generate.py --seed 42 --noise 0.3 --output data/demo_noisy
+	$(PYTHON) synth/generate.py --seed 42 --output data/demo
+	$(PYTHON) synth/generate.py --seed 42 --clean --output data/clean
+	$(PYTHON) synth/generate.py --seed 42 --noise 0.3 --output data/demo_noisy
 
 generate-data-seed43:
-	python synth/generate.py --seed 43 --output data/demo_seed43
-	python synth/generate.py --seed 43 --clean --output data/clean_seed43
-	python synth/generate.py --seed 43 --noise 0.3 --output data/demo_noisy_seed43
+	$(PYTHON) synth/generate.py --seed 43 --output data/demo_seed43
+	$(PYTHON) synth/generate.py --seed 43 --clean --output data/clean_seed43
+	$(PYTHON) synth/generate.py --seed 43 --noise 0.3 --output data/demo_noisy_seed43
 
 generate-data-seed44:
-	python synth/generate.py --seed 44 --output data/demo_seed44
-	python synth/generate.py --seed 44 --clean --output data/clean_seed44
-	python synth/generate.py --seed 44 --noise 0.3 --output data/demo_noisy_seed44
+	$(PYTHON) synth/generate.py --seed 44 --output data/demo_seed44
+	$(PYTHON) synth/generate.py --seed 44 --clean --output data/clean_seed44
+	$(PYTHON) synth/generate.py --seed 44 --noise 0.3 --output data/demo_noisy_seed44
 
 test:
-	pytest tests/
+	$(PYTHON) -m pytest tests/
 
 eval:
-	python eval/run_eval.py
+	$(PYTHON) eval/run_eval.py
 
 record-agent:
-	python -m recoup.discovery.record
+	$(PYTHON) -m recoup.discovery.record
 
 ui-build:
 	cd ui && npm install && npm run build

@@ -114,8 +114,11 @@ class DiscoveryAgent:
 
             response_text = None
 
-            # 1. Check for live client or active API key
-            if self.client is not None or (self.api_key and self.api_key != "your_anthropic_api_key_here"):
+            is_live_requested = os.getenv("AGENT_LIVE", "0").strip().lower() in ("1", "true", "yes")
+            should_call_live = (self.client is not None) or (is_live_requested and bool(self.api_key and self.api_key != "your_anthropic_api_key_here"))
+
+            # 1. Check for live client or active API key when live mode is requested
+            if should_call_live:
                 try:
                     if self.client is None:
                         import anthropic
@@ -131,13 +134,16 @@ class DiscoveryAgent:
                     response_text = resp.content[0].text
                     self.status = "live"
                     # Cache response
-                    with open(cache_file, "w") as f:
-                        json.dump({
-                            "model": self.model_name,
-                            "prompt_hash": prompt_hash,
-                            "prompt": prompt,
-                            "response_text": response_text
-                        }, f, indent=2)
+                    try:
+                        with open(cache_file, "w") as f:
+                            json.dump({
+                                "model": self.model_name,
+                                "prompt_hash": prompt_hash,
+                                "prompt": prompt,
+                                "response_text": response_text
+                            }, f, indent=2)
+                    except Exception:
+                        pass
                 except Exception as e:
                     logger.error(f"Error calling Anthropic API in round {round_num}: {e}")
                     # If live call failed, check if cached fallback exists

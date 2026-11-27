@@ -1,0 +1,21 @@
+{
+  "buildCommand": "cd ui && npm ci && npm run build",
+  "outputDirectory": "ui/dist",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "data/demo/**,data/contracts/**,data/agent_cache/**,eval/results.json",
+      "excludeFiles": "ui/**,tests/**,synth/**,docs/**,data/clean/**,data/demo_noisy/**,data/eval_seed_*/**,node_modules/**",
+      "maxDuration": 30
+    }
+  }
+}
